@@ -1,10 +1,10 @@
 === ChargeForms ===
-Contributors: chargeforms, uzairrehman
-Tags: form, form builder, contact form, drag and drop form builder, survey
+Contributors: uzairrehman
+Tags: form builder, contact form, payment form, multi-step form, conditional logic
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.270.12
+Stable tag: 0.270.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,23 +12,46 @@ A fast, free drag-and-drop form builder for WordPress with conditional logic, en
 
 == Description ==
 
-ChargeForms is a drag-and-drop form builder for WordPress. Build contact forms, surveys, and lead-capture forms with a fast, modern builder — no page reloads, no bloated front-end scripts slowing your site down.
+ChargeForms is a fast, free drag-and-drop form builder for WordPress — contact forms, surveys, multi-step forms, and payment forms, without page reloads or a bloated front-end bundle slowing your site down.
 
-**Free for real form-building:**
+Every feature in this plugin — conditional logic, payments, SMTP email delivery, CSV import, every field type — is included free, with no paid license required and no feature locked behind a paywall. [ChargeForms.com](https://chargeforms.com) | [Documentation](https://chargeforms.com/docs)
 
-* Drag-and-drop form builder with 30+ field types (text, address, ratings, file upload, and more)
-* Conditional logic — show/hide fields based on other answers, with nested AND/OR/NOT groups
+= Drag-and-Drop Form Builder =
+
+* 30+ field types out of the box — text, address, ratings, file upload, payment fields, and more
+* Conditional logic with nested AND/OR/NOT groups — show or hide fields based on other answers
 * Multi-step forms with a progress bar and per-step validation
-* Stripe and PayPal payments, including Stripe recurring subscriptions (monthly/yearly plans, free trials, cancellation) — Payment Item, Custom Amount, Payment Method, and Payment Summary fields
-* Entry management dashboard — view, edit, filter, export, and manage every submission from wp-admin
-* Email notifications on new submissions, with delivery logging and automatic retry
-* Native SMTP email delivery — connect Gmail, Microsoft 365, Amazon SES, SendGrid, Mailgun, Brevo, Postmark, Zoho, or any custom SMTP server; encrypted credentials, multiple connections, real test-email sending, and a full delivery log
-* CSV entry import, Save & Resume, and all bundled form templates
-* Webhook integration — send every submission as JSON to Zapier, Make, n8n, or your own endpoint
-* Honeypot spam protection, reCAPTCHA/hCaptcha/Turnstile, double opt-in
-* Lightweight front-end rendering — your visitors never load an admin-sized JS bundle
+* All bundled form templates, Save & Resume, and CSV entry import
+* Lightweight front-end rendering — visitors never load an admin-sized JS bundle
 
-= Planned for future releases =
+= Accept Payments =
+
+* Stripe and PayPal, including Stripe recurring subscriptions (monthly/yearly plans, free trials, cancellation)
+* Payment Item, Custom Amount, Payment Method, and Payment Summary fields
+* No platform fee on top of your payment processor's own rate
+
+= Entry Management =
+
+* A full entries dashboard in wp-admin — view, edit, filter, export, and manage every submission
+* Email notifications on every submission, with delivery logging and automatic retry
+
+= Email Delivery (Native SMTP) =
+
+* Connect Gmail, Microsoft 365, Amazon SES, SendGrid, Mailgun, Brevo, Postmark, Zoho, or any custom SMTP server
+* Encrypted credentials, multiple SMTP connections, real test-email sending, and a full delivery log
+
+= Integrations =
+
+* Webhook — send every submission as JSON to Zapier, Make, n8n, or your own endpoint
+* Mailchimp, Brevo, ActiveCampaign, Slack, Discord, Telegram, Notion, HubSpot, Google Sheets
+
+= Spam & Security =
+
+* Honeypot spam protection built in
+* reCAPTCHA, hCaptcha, Cloudflare Turnstile, or CleanTalk — your choice, off by default
+* Double opt-in for email confirmation
+
+= Planned for Future Releases =
 
 * Additional integrations beyond generic Webhook (CRM, marketing platforms)
 * Conversational (one-question-at-a-time) form mode
@@ -46,6 +69,34 @@ ChargeForms is a drag-and-drop form builder for WordPress. Build contact forms, 
 = Is this really free? =
 
 Yes. Every feature included in this WordPress.org plugin is available without a paid license, time limit, or submission cap.
+
+= Do I need coding skills to use ChargeForms? =
+
+No. Everything is drag-and-drop — fields, conditional logic, multi-step layout, and payment setup are all configured from the builder UI, no code required.
+
+= Will ChargeForms slow down my website? =
+
+No. The front end only loads the JS/CSS a given form actually uses, not an admin-sized bundle — visitors never download builder code they'll never run.
+
+= Can I use conditional logic when building a form? =
+
+Yes. Show or hide any field based on other answers, with nested AND/OR/NOT groups for more complex rules.
+
+= Can I build multi-step forms? =
+
+Yes. Multi-step forms come with a progress bar and per-step validation built in.
+
+= Can I export or import form submission data? =
+
+Yes. Every entry can be filtered, exported, and managed from the wp-admin entries dashboard, and CSV entry import is included free.
+
+= Can I migrate from Contact Form 7, WPForms, or Ninja Forms? =
+
+Yes. The built-in Migrator (Tools screen) reads your existing forms directly from each plugin's own data and rebuilds them as ChargeForms forms.
+
+= I want to report a bug, where do I report it? =
+
+Please use the [support forum](https://wordpress.org/support/plugin/chargeforms/) — that's actively monitored.
 
 = Where's the human-readable source for the built JS/CSS files? =
 
@@ -88,6 +139,11 @@ This plugin optionally connects to a number of third-party services, every one o
 8. A live public form
 
 == Changelog ==
+
+= 0.270.13 =
+* Fixed: removed `chargeforms` from the Contributors header — not a registered WordPress.org username, so it was silently dropped on import. Only `uzairrehman` remains.
+* Changed: rewrote the Description section into organized feature sections (Form Builder, Payments, Entry Management, Email Delivery, Integrations, Spam & Security) and expanded the FAQ with questions on performance, conditional logic, multi-step forms, entry export/import, and migrating from Contact Form 7, WPForms, or Ninja Forms.
+* Changed: updated plugin tags to better reflect the plugin's actual differentiators (payment form, multi-step form, conditional logic).
 
 = 0.270.12 =
 * Fixed: escape generated form markup, SVG icons, and report output at the point of rendering for WordPress.org security compliance.
