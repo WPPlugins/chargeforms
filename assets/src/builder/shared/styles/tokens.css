@@ -1,0 +1,66 @@
+/**
+ * Builder-only design tokens — see ARCHITECTURE.md §6.
+ *
+ * The builder already renders inside `.chargeforms-wrap` (assets/css/admin.css),
+ * which defines the plugin-wide scale: --fc-primary*, --fc-border, --fc-bg,
+ * --fc-text*, --fc-space-*, --fc-text-*, --fc-card-shadow, --fc-ease, --fc-font.
+ * Every token below resolves to one of those, or documents a builder-specific
+ * concern (panel widths, canvas stacking order, drag motion) that the shared
+ * scale has no opinion on. Nothing here invents a new color, spacing, or
+ * shadow value from scratch — that would recreate the exact "second design
+ * language living next to the real one" problem style.css's own file-header
+ * comment already flagged and fixed once.
+ */
+/* Also declared on :root, not just .fc-app: a real bug found live — the
+   Builder's quick-add popover, right-click context menu, and Pro-lock
+   modal all portal straight to document.body (see each component's own
+   doc comment for why), which sits OUTSIDE .fc-app's subtree. A custom
+   property only inherits down the DOM tree from where it's declared, so
+   every --fcb-* token silently resolved to nothing for those portaled
+   elements — their background/border/color rendered fully transparent,
+   with content bleeding through from whatever sat behind them on the
+   canvas. :root is an ancestor of literally everything, portaled or not,
+   so declaring here too (same values, .fc-app kept for anything that
+   still wants a component-scoped override later) fixes this whole class
+   of bug instead of patching each affected declaration one at a time. */
+:root,
+.fc-app {
+	/* Panel layout — the four-zone shell (ARCHITECTURE.md §7) */
+	--fcb-topbar-height: 60px;
+	--fcb-side-panel-width: 360px;
+	--fcb-canvas-max-width: 720px;
+
+	/* Flat, per the reference product's own builder reference screenshots
+	   (the plugin's internal reference-screenshot archive/builder-user-interface--04.webp,
+	   builder-create-a-form--03.webp): panels sit flush against each other
+	   behind a hairline border, no ambient ombre lift at rest. The earlier
+	   "premium visual pass" comment that used to live here (soft shadow on
+	   every card, reaching for a Linear/Notion look) is exactly the kind of
+	   cosmetic deviation the design-freeze reversal put back in scope — see
+	   docs/DESIGN_GUIDELINES.md. Kept as real tokens (not literal `none`)
+	   so a field's hover/active state still has *something* to transition,
+	   just a 1px definition edge instead of a blurred drop shadow. */
+	--fcb-shadow-card: 0 0 0 1px rgba(15, 23, 42, 0.06);
+	--fcb-shadow-card-hover: 0 0 0 1px rgba(15, 23, 42, 0.10);
+	--fcb-shadow-panel: none;
+	--fcb-border-soft: rgba(15, 23, 42, 0.08);
+	--fcb-radius-card: 8px;
+	--fcb-radius-control: 8px;
+	--fcb-ink: #16181d;
+
+	/* Stacking order — one scale so drag overlay, quick-add popover, and the
+	   rename modal never fight each other or WP admin's own chrome. */
+	--fcb-z-canvas-field: 1;
+	--fcb-z-insert-point: 2;
+	--fcb-z-popover: 10;
+	--fcb-z-drag-overlay: 100;
+	--fcb-z-modal: 1000;
+	--fcb-z-toast: 1100;
+	--fcb-z-tooltip: 1200;
+
+	/* Motion — drag/drop and panel transitions get their own named durations
+	   (built on the shared --fc-ease curve) since they're snappier than the
+	   rest of the admin's hover/lift transitions by design. */
+	--fcb-motion-fast: 120ms var(--fc-ease, ease-out);
+	--fcb-motion-base: 180ms var(--fc-ease, ease-out);
+}

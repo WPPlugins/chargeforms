@@ -1,0 +1,2405 @@
+/**
+ * Per-screen design locks (handoff Screens.dc.html + README + Interactions).
+ * Enqueued after design-tokens-refine.css so these win on list/detail UIs.
+ * Covers: shell, Forms, New Form, Entries (+detail), Reports, Payments,
+ * Global Settings, Form Settings, Tools, Integrations, Support/License,
+ * Find modal, command palette, empty/loading states.
+ */
+
+/* ========== ADMIN SHELL / TOPBAR (README responsive collapse) ========== */
+.chargeforms-wrap .chargeforms-topbar {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	padding: 0 24px;
+	height: 56px;
+	background: #fff;
+	border: none;
+	border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+	border-radius: 0;
+	box-shadow: none;
+	/* Full-bleed 56px bar (Screens.dc.html): the negative side margins
+	   cancel WP's #wpbody-content gutter so the bar runs edge-to-edge
+	   under the admin bar; page content below keeps its own gutters. */
+	margin: 0 -20px 20px;
+}
+.chargeforms-wrap .chargeforms-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	text-decoration: none;
+	color: #16181d;
+	font-weight: 700;
+	font-size: 16px;
+	letter-spacing: -0.01em;
+	margin-right: 0;
+}
+.chargeforms-wrap .chargeforms-brand-mark {
+	width: 28px;
+	height: 28px;
+	border-radius: 7px;
+	background: #6c4ef5;
+	color: #fff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	filter: none;
+}
+.chargeforms-wrap .chargeforms-brand:hover .chargeforms-brand-mark {
+	transform: none;
+}
+.chargeforms-wrap .chargeforms-topbar-nav {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	flex: 1;
+	min-width: 0;
+}
+.chargeforms-wrap .chargeforms-topbar-nav a {
+	padding: 8px 12px;
+	border-radius: 7px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #606266;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.chargeforms-wrap .chargeforms-topbar-nav a:hover {
+	background: #f2effe;
+	color: #6c4ef5;
+}
+.chargeforms-wrap .chargeforms-topbar-nav a.is-active {
+	background: #f2effe;
+	color: #6c4ef5;
+	font-weight: 600;
+}
+.chargeforms-wrap .chargeforms-nav-badge {
+	display: inline-block;
+	background: #6c4ef5;
+	color: #fff;
+	font-size: 10px;
+	font-weight: 700;
+	line-height: 1;
+	padding: 1px 6px;
+	border-radius: 999px;
+	margin-left: 5px;
+	vertical-align: middle;
+	min-width: 0;
+	height: auto;
+}
+.chargeforms-wrap .chargeforms-search-trigger {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 7px 11px;
+	border: 1px solid #dadbdd;
+	border-radius: 7px;
+	background: #f2f2f2;
+	color: #606266;
+	font-size: 12.5px;
+	cursor: pointer;
+}
+.chargeforms-wrap .chargeforms-search-trigger svg {
+	width: 14px;
+	height: 14px;
+}
+.chargeforms-wrap .chargeforms-search-trigger:hover {
+	border-color: #6c4ef5;
+	color: #6c4ef5;
+}
+.chargeforms-wrap .chargeforms-search-trigger kbd {
+	font-size: 10.5px;
+	font-family: inherit;
+	background: #fff;
+	border: 1px solid #dadbdd;
+	border-radius: 4px;
+	padding: 1px 5px;
+	color: inherit;
+}
+
+/* Responsive collapse order from handoff README */
+@media (max-width: 1180px) {
+	.chargeforms-wrap .chargeforms-search-trigger kbd {
+		display: none;
+	}
+}
+@media (max-width: 1120px) {
+	.chargeforms-wrap .chargeforms-upgrade-btn-label {
+		display: none;
+	}
+}
+@media (max-width: 1060px) {
+	.chargeforms-wrap .chargeforms-search-trigger,
+	.chargeforms-wrap .chargeforms-upgrade-btn {
+		display: none !important;
+	}
+	.chargeforms-wrap .chargeforms-brand-text {
+		display: none;
+	}
+	.chargeforms-wrap .chargeforms-topbar-nav a {
+		padding: 8px 7px;
+		font-size: 12.5px;
+	}
+}
+
+/* ========== COMMAND PALETTE / SEARCH MODAL ========== */
+.chargeforms-wrap .chargeforms-search-modal,
+.chargeforms-search-modal {
+	border-radius: 14px !important;
+	box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 32px 64px -12px rgba(15, 23, 42, 0.28) !important;
+	overflow: hidden;
+}
+.chargeforms-wrap .chargeforms-search-input-row input:focus,
+.chargeforms-search-input-row input:focus {
+	border-color: transparent !important;
+	box-shadow: none !important;
+}
+.chargeforms-wrap .chargeforms-search-row.is-active,
+.chargeforms-search-row.is-active {
+	background: #f2effe !important;
+	color: #5a3ee0 !important;
+}
+.chargeforms-wrap .chargeforms-search-footer kbd,
+.chargeforms-search-footer kbd {
+	font-family: ui-monospace, monospace;
+	font-size: 11px;
+	background: #f2f2f2;
+	border: 1px solid #e8e9eb;
+	border-radius: 4px;
+	padding: 1px 5px;
+}
+
+/* ========== MODALS (confirm / generic) ========== */
+.chargeforms-wrap .chargeforms-modal,
+.chargeforms-modal {
+	border-radius: 14px !important;
+	box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 32px 64px -12px rgba(15, 23, 42, 0.28) !important;
+	border: 1px solid #dadbdd !important;
+}
+.chargeforms-wrap .chargeforms-modal-head h2,
+.chargeforms-modal-head h2 {
+	font-size: 15px !important;
+	font-weight: 700 !important;
+	color: #16181d;
+}
+.chargeforms-wrap .chargeforms-btn-danger,
+.chargeforms-btn-danger {
+	background: #ff6154 !important;
+	border-color: #ff6154 !important;
+	color: #fff !important;
+}
+.chargeforms-wrap .chargeforms-btn-danger:hover,
+.chargeforms-btn-danger:hover {
+	background: #e5484d !important;
+	border-color: #e5484d !important;
+}
+
+/* ========== FIND MODAL (Forms list row action) ========== */
+.chargeforms-wrap .chargeforms-find-modal-panel,
+.chargeforms-find-modal-panel {
+	border-radius: 14px !important;
+	box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 32px 64px -12px rgba(15, 23, 42, 0.28) !important;
+}
+.chargeforms-wrap .chargeforms-find-item:hover,
+.chargeforms-find-item:hover {
+	background: #f2effe !important;
+}
+.chargeforms-wrap .chargeforms-find-item-view,
+.chargeforms-find-item-view {
+	color: #6c4ef5 !important;
+}
+.chargeforms-wrap .chargeforms-find-loading,
+.chargeforms-find-loading {
+	color: #909399 !important;
+	font-size: 12.5px !important;
+}
+.chargeforms-wrap .chargeforms-find-empty,
+.chargeforms-find-empty {
+	color: #909399 !important;
+	font-size: 12.5px !important;
+}
+
+/* ========== EMPTY / LOADING STATES ========== */
+.chargeforms-wrap .chargeforms-empty-state,
+.chargeforms-wrap .chargeforms-empty-state-hero,
+.chargeforms-wrap .chargeforms-empty-state-compact {
+	text-align: center;
+	padding: 48px 24px !important;
+}
+
+/* Premium empty-state treatment: a quiet radial wash and a dashed inner
+   boundary make an intentional resting state read as designed space rather
+   than an unfinished panel. The existing Icon::render SVG remains the
+   semantic visual anchor, so this works across every admin screen without
+   introducing image assets or extra requests. */
+.chargeforms-wrap .chargeforms-empty-state {
+	position: relative;
+	overflow: hidden;
+	background:
+		radial-gradient(circle at 50% 12%, rgba(111, 78, 246, 0.08), transparent 42%),
+		linear-gradient(180deg, #fff 0%, #fbfaff 100%);
+}
+.chargeforms-wrap .chargeforms-empty-state::after {
+	content: '';
+	position: absolute;
+	inset: 12px;
+	border: 1px dashed rgba(111, 78, 246, 0.18);
+	border-radius: 14px;
+	pointer-events: none;
+}
+.chargeforms-wrap .chargeforms-empty-state > * { position: relative; z-index: 1; }
+.chargeforms-wrap .chargeforms-empty-state > svg {
+	filter: drop-shadow(0 5px 10px rgba(111, 78, 246, 0.12));
+}
+.chargeforms-wrap .chargeforms-empty-state h2,
+.chargeforms-wrap .chargeforms-empty-state-hero h2 {
+	font-size: 15px !important;
+	font-weight: 700 !important;
+	color: #16181d;
+}
+.chargeforms-wrap .chargeforms-empty-state-hint {
+	font-size: 13px !important;
+	color: #909399 !important;
+}
+.chargeforms-wrap .chargeforms-skeleton-row {
+	height: 44px;
+	background: linear-gradient(90deg, #f2f2f2 25%, #ffffff 50%, #f2f2f2 75%);
+	background-size: 200% 100%;
+	animation: chargeforms-shimmer 1.2s ease-in-out infinite;
+	border-radius: 6px;
+	margin-bottom: 8px;
+}
+@keyframes chargeforms-shimmer {
+	0% { background-position: 200% 0; }
+	100% { background-position: -200% 0; }
+}
+
+/* ========== ENTRIES LIST ==========
+   Values below are lifted literally from the design source
+   (design_handoff_chargeforms/ChargeForms Screens.dc.html, `isEntries`):
+   one card wrapping toolbar → tabs → table → pagination, each separated
+   by a 1px #dadbdd rule, radius 8px, the standard card shadow. */
+.chargeforms-wrap .chargeforms-entries-panel {
+	background: #fff;
+	border: 1px solid #dadbdd;
+	border-radius: 8px;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+	overflow: hidden;
+}
+/* The toolbar is a strip inside that card now, not its own floating
+   card — so its previous border/radius/shadow/margins are cleared and
+   replaced by the design's own 12px 16px strip with a bottom rule. */
+.chargeforms-wrap .chargeforms-entries-panel .chargeforms-entries-toolbar {
+	margin: 0 !important;
+	padding: 12px 16px !important;
+	background: none !important;
+	border: none !important;
+	border-bottom: 1px solid #dadbdd !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	gap: 8px !important;
+}
+/* Status tabs — the design's own row: 10px 16px, 3px gaps, bottom rule. */
+.chargeforms-wrap .chargeforms-entries-tabs {
+	display: flex;
+	gap: 3px;
+	padding: 10px 16px;
+	border-bottom: 1px solid #dadbdd;
+	flex-wrap: wrap;
+}
+.chargeforms-wrap .chargeforms-entries-tabs a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	border-radius: 999px;
+	font-size: 12.5px;
+	font-weight: 500;
+	color: #606266;
+	text-decoration: none;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+.chargeforms-wrap .chargeforms-entries-tabs a:hover {
+	background: #f2effe;
+	color: #6c4ef5;
+}
+.chargeforms-wrap .chargeforms-entries-tabs a.is-active {
+	background: #6c4ef5;
+	color: #fff;
+	font-weight: 600;
+}
+.chargeforms-wrap .chargeforms-entries-tab-count {
+	font-size: 11px;
+	opacity: 0.75;
+}
+/* Table sits flush inside the panel — no nested border/radius/shadow,
+   and no outer margin, since the panel already provides all of that. */
+.chargeforms-wrap .chargeforms-entries-panel .chargeforms-table-scroll {
+	border-radius: 0 !important;
+	border: none !important;
+	box-shadow: none !important;
+	margin: 0 !important;
+}
+.chargeforms-wrap .chargeforms-entries-panel .chargeforms-entries-table {
+	border: none;
+	margin: 0;
+}
+/* Pagination is the card's own footer strip (design: 12px 16px, 12.5px
+   #606266), separated by a rule rather than floating below the card. */
+.chargeforms-wrap .chargeforms-entries-panel .chargeforms-entries-footer {
+	margin: 0 !important;
+	padding: 12px 16px !important;
+	border-top: 1px solid #dadbdd;
+	background: none !important;
+	border-left: none !important;
+	border-right: none !important;
+	border-bottom: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	font-size: 12.5px;
+	color: #606266;
+}
+/* The advanced-filter panel, when open, is the design's #fafbfd strip
+   between the toolbar and the tabs. */
+.chargeforms-wrap .chargeforms-entries-panel .chargeforms-adv-filter:not([hidden]) {
+	margin: 0 !important;
+	padding: 16px !important;
+	background: #ffffff !important;
+	border: none !important;
+	border-bottom: 1px solid #dadbdd !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+/* Empty state sits inside the panel too — no second box around it. */
+.chargeforms-wrap .chargeforms-entries-panel .chargeforms-empty-state {
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	margin: 0 !important;
+}
+.chargeforms-wrap .chargeforms-entries-panel #chargeforms-entries-chart {
+	min-height: 132px;
+	padding: 28px 24px !important;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* ========== ENTRIES LIST ========== */
+.chargeforms-wrap .chargeforms-entries-stats {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 14px !important;
+	margin-bottom: 18px !important;
+}
+.chargeforms-wrap .chargeforms-entries-stat-card {
+	padding: 16px 18px !important;
+	border-radius: 8px !important;
+}
+.chargeforms-wrap .chargeforms-entries-stat-label {
+	font-size: 11px !important;
+	font-weight: 700 !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.06em !important;
+	color: #909399 !important;
+}
+.chargeforms-wrap .chargeforms-entries-stat-value {
+	font-size: 25px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	color: #16181d;
+}
+.chargeforms-wrap .chargeforms-tabs a {
+	padding: 6px 12px !important;
+	border-radius: 999px !important;
+	font-size: 12.5px !important;
+	color: #606266;
+}
+.chargeforms-wrap .chargeforms-tabs a.is-active {
+	background: #6c4ef5 !important;
+	color: #fff !important;
+}
+.chargeforms-wrap .chargeforms-entries-table thead th {
+	background: #ffffff !important;
+}
+.chargeforms-wrap .chargeforms-entries-table tbody tr:hover {
+	background: #f2effe !important;
+}
+.chargeforms-wrap .chargeforms-entries-table.striped tbody tr.chargeforms-row-unread {
+	background: #fffdf5 !important;
+}
+.chargeforms-wrap .chargeforms-entries-toolbar {
+	border-radius: 8px !important;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+.chargeforms-wrap .chargeforms-table-scroll {
+	border-radius: 8px !important;
+overflow-x: auto;
+}
+.chargeforms-wrap .chargeforms-table-scroll table {
+	min-width: 760px;
+}
+.chargeforms-wrap .chargeforms-bulk-bar {
+	background: #f2effe !important;
+	border: 1px solid #e1d8fd !important;
+	border-radius: 8px !important;
+}
+.chargeforms-wrap .chargeforms-status-unread {
+	color: #6c4ef5 !important;
+}
+.chargeforms-wrap .chargeforms-status-pill {
+	border-radius: 999px !important;
+	font-size: 11.5px !important;
+	font-weight: 600 !important;
+	padding: 2px 8px !important;
+}
+
+/* Entry detail row + card-header metrics from the design source
+   (ChargeForms Screens.dc.html, `isEntry`): submitted-data rows are a
+   190px/1fr grid at 14px gaps with 12px 18px padding and a #f0f0f1
+   rule; each card's header is its own strip (13px 18px on the main
+   column, 13px 16px in the 320px sidebar) with a #dadbdd rule under it;
+   the two columns stack at 16px gaps. */
+.chargeforms-wrap .chargeforms-entry-main,
+.chargeforms-wrap .chargeforms-entry-sidebar {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+.chargeforms-wrap .chargeforms-entry-field-row {
+	display: grid;
+	grid-template-columns: 190px minmax(0, 1fr);
+	gap: 14px;
+	padding: 12px 18px !important;
+	border-bottom: 1px solid #f0f0f1;
+}
+.chargeforms-wrap .chargeforms-entry-data-card {
+	overflow: hidden;
+	padding: 0 !important;
+}
+.chargeforms-wrap .chargeforms-entry-data-card > h2,
+.chargeforms-wrap .chargeforms-entry-data-card > .chargeforms-entry-data-controls {
+	padding: 13px 18px !important;
+	margin: 0 !important;
+	border-bottom: 1px solid #dadbdd;
+	font-size: 14px !important;
+	font-weight: 700 !important;
+}
+
+/* ========== ENTRIES DETAIL ========== */
+.chargeforms-wrap .chargeforms-entry-single-head h1 {
+	font-size: 21px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.01em;
+}
+.chargeforms-wrap .chargeforms-entry-single-grid {
+	grid-template-columns: minmax(0, 1fr) 320px !important;
+	gap: 18px !important;
+}
+.chargeforms-wrap .chargeforms-entry-sidebar,
+.chargeforms-wrap .chargeforms-ed-card {
+	border-radius: 8px !important;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+	border: 1px solid #dadbdd !important;
+	background: #fff;
+}
+.chargeforms-wrap .chargeforms-entry-field-label {
+	font-size: 12.5px !important;
+	font-weight: 600 !important;
+	color: #606266 !important;
+}
+.chargeforms-wrap .chargeforms-entry-field-value {
+	font-size: 13.5px !important;
+	color: #1e1f21;
+	line-height: 1.5;
+}
+.chargeforms-wrap .chargeforms-entry-actionbar .button-primary {
+	background: #6c4ef5 !important;
+	border-color: #6c4ef5 !important;
+}
+.chargeforms-wrap .chargeforms-notes-list {
+	gap: 0 !important;
+}
+.chargeforms-wrap .chargeforms-note-item {
+	background: transparent !important;
+	border: none !important;
+	border-left: 3px solid #6c4ef5 !important;
+	border-radius: 0 !important;
+	padding: 4px 0 4px 12px !important;
+	margin-bottom: 12px !important;
+	display: flex;
+	flex-direction: column;
+}
+.chargeforms-wrap .chargeforms-note-item .chargeforms-note-meta {
+	order: 2;
+	justify-content: flex-start;
+	gap: 6px;
+	margin: 4px 0 0;
+	font-size: 11px !important;
+	color: #909399 !important;
+}
+.chargeforms-wrap .chargeforms-note-item .chargeforms-note-meta strong {
+	font-weight: 400;
+}
+.chargeforms-wrap .chargeforms-note-item p {
+	order: 1;
+	font-size: 13px !important;
+	color: #1e1f21 !important;
+	line-height: 1.5;
+}
+.chargeforms-wrap .chargeforms-add-note-form textarea {
+	padding: 10px 12px !important;
+	height: 62px !important;
+	border-radius: 7px !important;
+	border: 1px solid #dadbdd !important;
+	font-size: 13px !important;
+	resize: vertical;
+}
+.chargeforms-wrap .chargeforms-add-note-form .button-primary {
+	padding: 8px 15px !important;
+	font-size: 12.5px !important;
+	border-radius: 7px !important;
+}
+.chargeforms-wrap .chargeforms-notes-empty {
+	color: #909399 !important;
+	font-size: 13px;
+}
+.chargeforms-wrap .chargeforms-back-link {
+	color: #6c4ef5 !important;
+	font-size: 13px !important;
+	font-weight: 500;
+}
+
+/* Country / Device / Browser breakdown cards — literal values from the
+   design source (ChargeForms Screens.dc.html, `isReports`): rows 8px 0
+   with 11px gaps, an 8px 999px-radius #f2f2f2 track, 12.5px labels and
+   a right-aligned 12px/600 value. */
+.chargeforms-wrap .chargeforms-hbar-row,
+.chargeforms-wrap .chargeforms-device-row {
+	gap: 11px !important;
+	padding: 8px 0 !important;
+}
+.chargeforms-wrap .chargeforms-hbar-label,
+.chargeforms-wrap .chargeforms-device-label {
+	font-size: 12.5px !important;
+}
+.chargeforms-wrap .chargeforms-hbar-track {
+	height: 8px !important;
+	border-radius: 999px !important;
+	background: #f2f2f2 !important;
+}
+.chargeforms-wrap .chargeforms-hbar-count {
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	text-align: right;
+}
+
+/* ========== REPORTS ==========
+   Submission Trends chart, literal values from the design source
+   (ChargeForms Screens.dc.html, `isReports`): card padding 20px, a
+   180px plot area, 5px gaps between columns, solid #6c4ef5 bars with a
+   4px top radius, and 9.5px #909399 day labels. No gridlines, legend or
+   in-card title — the category header above the card is the title. */
+.chargeforms-wrap .chargeforms-card-trend {
+	padding: 20px !important;
+}
+.chargeforms-wrap .chargeforms-card-trend .chargeforms-bar-chart {
+	display: flex;
+	align-items: flex-end;
+	gap: 5px !important;
+	height: 180px !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	background: none !important;
+	border: none !important;
+	box-shadow: none !important;
+	overflow: visible !important;
+}
+.chargeforms-wrap .chargeforms-card-trend .chargeforms-bar-col {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 3px;
+	height: 100%;
+	min-width: 0;
+}
+.chargeforms-wrap .chargeforms-card-trend .chargeforms-bar-col::before {
+	content: none; /* the faint per-column rail belongs to the old stacked chart, not this one */
+}
+.chargeforms-wrap .chargeforms-card-trend .chargeforms-bar {
+	width: 100%;
+	max-width: none;
+	background: #6c4ef5;
+	border-radius: 4px 4px 0 0;
+	min-height: 2px;
+}
+.chargeforms-wrap .chargeforms-card-trend .chargeforms-bar-label {
+	font-size: 9.5px;
+	color: #909399;
+	margin: 0;
+	min-height: 12px;
+}
+
+/* ========== REPORTS ========== */
+.chargeforms-wrap .chargeforms-reports-heading {
+	font-size: 23px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.01em;
+}
+.chargeforms-wrap .chargeforms-reports-category-icon {
+	width: 30px !important;
+	height: 30px !important;
+	border-radius: 8px !important;
+}
+.chargeforms-wrap .chargeforms-stat-tile {
+	padding: 20px 22px !important;
+}
+.chargeforms-wrap .chargeforms-stat-number {
+	font-size: 27px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em;
+	color: #16181d;
+}
+.chargeforms-wrap .chargeforms-stat-label {
+	font-size: 12px !important;
+	color: #909399 !important;
+}
+.chargeforms-wrap .chargeforms-hbar-fill {
+	background: #6c4ef5 !important;
+	border-radius: 999px !important;
+}
+.chargeforms-wrap .chargeforms-device-list--device .chargeforms-hbar-fill {
+	background: #00b27f !important;
+}
+.chargeforms-wrap .chargeforms-hbar-track {
+	height: 8px !important;
+	border-radius: 999px !important;
+	background: #f2f2f2 !important;
+}
+.chargeforms-wrap .chargeforms-reports-filterbar {
+	border-radius: 8px !important;
+	border: 1px solid #dadbdd !important;
+	padding: 12px 16px !important;
+	background: #fff;
+}
+.chargeforms-wrap .chargeforms-reports-subtabs a.is-active {
+	color: #6c4ef5 !important;
+	border-bottom-color: #6c4ef5 !important;
+}
+
+/* ---- Reports: flat metric tiles, completion bar, field analytics grid,
+   submissions table (handoff Screens-body.html Reports section). All
+   scoped to .chargeforms-reports-wrap so these locks never leak into
+   other screens. ---- */
+.chargeforms-reports-wrap .chargeforms-reports-category {
+	margin: 22px 0 12px !important;
+}
+.chargeforms-reports-wrap .chargeforms-reports-category:first-of-type {
+	margin-top: 0 !important;
+}
+.chargeforms-reports-wrap .chargeforms-stat-grid {
+	gap: 14px !important;
+	margin: 0 0 0 !important;
+}
+.chargeforms-reports-wrap .chargeforms-card {
+	padding: 20px !important;
+	margin-bottom: 20px !important;
+}
+.chargeforms-reports-wrap .chargeforms-card h2 {
+	font-size: 14px !important;
+	margin-bottom: 4px !important;
+}
+.chargeforms-reports-wrap .chargeforms-reports-columns {
+	gap: 18px !important;
+	margin-bottom: 20px !important;
+}
+.chargeforms-reports-wrap .chargeforms-reports-columns .chargeforms-card {
+	margin-bottom: 0 !important;
+}
+
+/* Flat Key Metrics / Payments tiles: label / value / badge only - no icon
+   chip, no top-bottom split, no sparkline (mockup tile card). */
+.chargeforms-reports-wrap .chargeforms-stat-tile.chargeforms-stat-tile--metric {
+	padding: 16px 18px !important;
+	gap: 0 !important;
+}
+.chargeforms-reports-wrap .chargeforms-stat-tile--metric .chargeforms-stat-label {
+	font-size: 11px !important;
+	font-weight: 700 !important;
+	color: #909399 !important;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	line-height: 1.35;
+}
+.chargeforms-reports-wrap .chargeforms-stat-tile--metric .chargeforms-stat-number {
+	font-size: 25px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em;
+	color: #16181d;
+	margin: 5px 0 6px;
+}
+.chargeforms-reports-wrap .chargeforms-stat-tile--metric .chargeforms-stat-change {
+	margin-top: 0 !important;
+}
+.chargeforms-reports-wrap .chargeforms-stat-change.is-up {
+	color: #00805c !important;
+	background: #e6f7f2 !important;
+}
+.chargeforms-reports-wrap .chargeforms-stat-change.is-down {
+	color: #c0392f !important;
+	background: #ffe9e7 !important;
+}
+
+/* Completion Rate: 40px violet rate + 10px track/fill + counts + note. */
+.chargeforms-reports-wrap .chargeforms-completion-body {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+}
+.chargeforms-reports-wrap .chargeforms-completion-pct {
+	font-size: 40px;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	color: #6c4ef5;
+	line-height: 1;
+	flex-shrink: 0;
+}
+.chargeforms-reports-wrap .chargeforms-completion-track-wrap {
+	flex: 1;
+	min-width: 0;
+}
+.chargeforms-reports-wrap .chargeforms-completion-track {
+	height: 10px;
+	border-radius: 999px;
+	background: #f2f2f2;
+	overflow: hidden;
+	margin-bottom: 9px;
+}
+.chargeforms-reports-wrap .chargeforms-completion-fill {
+	height: 100%;
+	background: #6c4ef5;
+	border-radius: 999px;
+}
+.chargeforms-reports-wrap .chargeforms-completion-counts {
+	display: flex;
+	justify-content: space-between;
+	font-size: 12px;
+	color: #606266;
+}
+.chargeforms-reports-wrap .chargeforms-completion-note {
+	margin-top: 14px;
+	padding: 10px 12px;
+	border-radius: 7px;
+	background: #f2effe;
+	font-size: 11.5px;
+	color: #4527ab;
+	line-height: 1.5;
+}
+
+/* Country card rows: 96px name / track / 54px value (mockup row). */
+.chargeforms-reports-wrap .chargeforms-country-card .chargeforms-hbar-row {
+	grid-template-columns: 96px 1fr 54px;
+	gap: 11px;
+	padding: 7px 0;
+}
+.chargeforms-reports-wrap .chargeforms-country-card .chargeforms-hbar-label {
+	font-size: 12.5px;
+	color: #1e1f21;
+}
+.chargeforms-reports-wrap .chargeforms-country-card .chargeforms-hbar-count {
+	font-size: 12px;
+	font-weight: 600;
+	color: #1e1f21;
+}
+
+/* Device / Browser cards: no icon chip, 78px name / track / 68px value. */
+.chargeforms-reports-wrap .chargeforms-device-list--device .chargeforms-device-row,
+.chargeforms-reports-wrap .chargeforms-device-list--browser .chargeforms-device-row {
+	grid-template-columns: 78px 1fr 68px;
+	gap: 11px;
+	padding: 8px 0;
+}
+.chargeforms-reports-wrap .chargeforms-device-list--device .chargeforms-device-icon,
+.chargeforms-reports-wrap .chargeforms-device-list--browser .chargeforms-device-icon {
+	display: none;
+}
+.chargeforms-reports-wrap .chargeforms-device-list--device .chargeforms-device-label,
+.chargeforms-reports-wrap .chargeforms-device-list--browser .chargeforms-device-label {
+	font-size: 12.5px;
+	color: #1e1f21;
+}
+.chargeforms-reports-wrap .chargeforms-device-list--device .chargeforms-hbar-count,
+.chargeforms-reports-wrap .chargeforms-device-list--browser .chargeforms-hbar-count {
+	font-size: 12px;
+	font-weight: 600;
+	color: #1e1f21;
+}
+
+/* Field Analytics: 2-col card grid, label + type chip, 7px bars. */
+.chargeforms-reports-wrap .chargeforms-field-analytics-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 18px;
+}
+.chargeforms-reports-wrap .chargeforms-field-analytics-card {
+	padding: 18px !important;
+	margin-bottom: 0 !important;
+}
+.chargeforms-reports-wrap .chargeforms-field-analytics-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 13px;
+}
+.chargeforms-reports-wrap .chargeforms-field-analytics-label {
+	font-size: 13.5px;
+	font-weight: 700;
+	color: #16181d;
+}
+.chargeforms-reports-wrap .chargeforms-field-analytics-type {
+	margin-left: auto;
+	font-size: 10px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	color: #909399;
+	background: #f2f2f2;
+	padding: 2px 7px;
+	border-radius: 999px;
+	white-space: nowrap;
+}
+.chargeforms-reports-wrap .chargeforms-field-analytics-card .chargeforms-hbar-row {
+	grid-template-columns: 100px 1fr 42px;
+	gap: 10px;
+	padding: 6px 0;
+}
+.chargeforms-reports-wrap .chargeforms-field-analytics-card .chargeforms-hbar-label {
+	font-size: 12px;
+	color: #606266;
+}
+.chargeforms-reports-wrap .chargeforms-field-analytics-card .chargeforms-hbar-track {
+	height: 7px !important;
+}
+.chargeforms-reports-wrap .chargeforms-field-analytics-card .chargeforms-hbar-count {
+	width: 42px;
+	font-size: 11.5px;
+	font-weight: 600;
+	color: #606266;
+	text-align: right;
+}
+
+/* Payments: revenue bars + gateway pills. */
+.chargeforms-reports-wrap .chargeforms-bar--revenue {
+	background: #00b27f !important;
+}
+.chargeforms-reports-wrap .chargeforms-reports-tag {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 74px;
+	padding: 3px 0;
+	border-radius: 999px;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #fff;
+	flex-shrink: 0;
+	white-space: nowrap;
+}
+.chargeforms-reports-wrap .chargeforms-device-list .chargeforms-device-row {
+	grid-template-columns: 74px 1fr 78px;
+	gap: 11px;
+	padding: 8px 0;
+}
+.chargeforms-reports-wrap .chargeforms-device-list .chargeforms-device-row .chargeforms-hbar-track {
+	height: 8px !important;
+}
+.chargeforms-reports-wrap .chargeforms-device-list .chargeforms-device-row .chargeforms-hbar-count {
+	font-size: 12.5px;
+	font-weight: 600;
+	color: #606266;
+	text-align: right;
+}
+
+/* Submissions per form: full-bleed table with zebra rows. */
+.chargeforms-reports-wrap .chargeforms-card-reports-submissions {
+	padding: 0 !important;
+	overflow: hidden;
+}
+.chargeforms-reports-wrap .chargeforms-card-reports-submissions .chargeforms-card-head {
+	padding: 16px 20px !important;
+	border-bottom: 1px solid #dadbdd !important;
+	margin-bottom: 0 !important;
+}
+.chargeforms-reports-wrap .chargeforms-card-reports-submissions .chargeforms-card-head h2 {
+	margin: 0 !important;
+}
+.chargeforms-reports-wrap .chargeforms-card-reports-submissions .chargeforms-form-row-desc {
+	font-size: 12px;
+	color: #909399;
+}
+.chargeforms-reports-wrap .chargeforms-reports-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+.chargeforms-reports-wrap .chargeforms-reports-table thead th {
+	background: #ffffff;
+	padding: 10px 20px;
+	font-size: 11px;
+	font-weight: 700;
+	color: #909399;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	border-bottom: 1px solid #dadbdd;
+	text-align: left;
+	white-space: nowrap;
+}
+.chargeforms-reports-wrap .chargeforms-reports-table thead th.is-right {
+	text-align: right;
+	padding: 10px 14px;
+}
+.chargeforms-reports-wrap .chargeforms-reports-table tbody td {
+	padding: 13px 20px;
+	border-bottom: 1px solid #f0f0f1;
+	font-size: 13px;
+	color: #606266;
+}
+.chargeforms-reports-wrap .chargeforms-reports-table tbody tr.is-zebra {
+	background: #ffffff;
+}
+.chargeforms-reports-wrap .chargeforms-reports-table td.is-right {
+	text-align: right;
+	padding: 13px 14px;
+}
+.chargeforms-reports-wrap .chargeforms-reports-table td.is-form {
+	font-size: 13.5px;
+	font-weight: 600;
+	color: #16181d;
+}
+.chargeforms-reports-wrap .chargeforms-reports-table td.is-accent {
+	font-weight: 600;
+	color: #6c4ef5;
+}
+.chargeforms-reports-wrap .chargeforms-reports-table td.is-muted {
+	color: #909399;
+}
+.chargeforms-reports-wrap .chargeforms-reports-table td.is-last {
+	font-size: 12.5px;
+	color: #909399;
+}
+
+/* Reports sub-tabs: 13px links, inset bottom bar on active. */
+.chargeforms-wrap .chargeforms-reports-subtabs {
+	gap: 3px !important;
+	margin-bottom: 20px !important;
+}
+.chargeforms-wrap .chargeforms-reports-subtabs a {
+	padding: 11px 15px !important;
+	margin-right: 0 !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	color: #606266 !important;
+	white-space: nowrap;
+}
+.chargeforms-wrap .chargeforms-reports-subtabs a.is-active {
+	font-weight: 600 !important;
+	color: #6c4ef5 !important;
+	box-shadow: inset 0 -2px 0 #6c4ef5 !important;
+}
+.chargeforms-wrap .chargeforms-reports-subtabs a.is-active::after {
+	display: none !important;
+}
+/* Payments uses the same one-card panel as Entries. Design source
+   (ChargeForms Screens.dc.html, `isPayments`): a 13px 16px filter strip
+   with a 1px #dadbdd bottom rule, then the table, then pagination — all
+   inside one 8px-radius card. */
+.chargeforms-wrap .chargeforms-payments-panel .chargeforms-payments-filters {
+	margin: 0 !important;
+	padding: 13px 16px !important;
+	background: none !important;
+	border: none !important;
+	border-bottom: 1px solid #dadbdd !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	gap: 9px !important;
+}
+.chargeforms-wrap .chargeforms-payments-panel .chargeforms-payments-table {
+	border: none;
+	margin: 0;
+}
+.chargeforms-wrap .chargeforms-payments-panel > .chargeforms-pagination,
+.chargeforms-wrap .chargeforms-payments-panel .chargeforms-entries-footer {
+	margin: 0 !important;
+	padding: 12px 16px !important;
+	border-top: 1px solid #dadbdd;
+	border-left: none !important;
+	border-right: none !important;
+	border-bottom: none !important;
+	border-radius: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+.chargeforms-wrap .chargeforms-payments-panel .chargeforms-empty-state {
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	margin: 0 !important;
+}
+
+/* ========== PAYMENTS ========== */
+.chargeforms-wrap .chargeforms-payments-table thead th {
+	background: #ffffff !important;
+}
+.chargeforms-wrap .chargeforms-payments-table tbody tr:hover {
+	background: #f2effe !important;
+}
+.chargeforms-wrap .chargeforms-payments-filters {
+	border-radius: 8px !important;
+	border: 1px solid #dadbdd !important;
+	padding: 16px !important;
+	background: #fff;
+}
+.chargeforms-wrap .chargeforms-status-succeeded {
+	background: #e6f7f2 !important;
+	color: #00805c !important;
+}
+.chargeforms-wrap .chargeforms-gateway-badge {
+	border-radius: 4px !important;
+	font-size: 11px !important;
+	font-weight: 600 !important;
+}
+.chargeforms-wrap .chargeforms-payments-stats .chargeforms-entries-stat-delta {
+	color: #606266 !important;
+}
+
+/* ========== NEW FORM ========== */
+.chargeforms-wrap .chargeforms-template-card,
+.chargeforms-wrap .chargeforms-new-form-card {
+	border-radius: 8px !important;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+	border: 1px solid #dadbdd !important;
+	background: #fff;
+	transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
+}
+.chargeforms-wrap .chargeforms-template-card:hover,
+.chargeforms-wrap .chargeforms-new-form-card:hover {
+	border-color: #e1d8fd !important;
+	box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+}
+.chargeforms-wrap .chargeforms-template-category-btn {
+	border-radius: 999px !important;
+	font-size: 12.5px !important;
+	padding: 6px 12px !important;
+}
+.chargeforms-wrap .chargeforms-template-category-btn.is-active {
+	background: #6c4ef5 !important;
+	border-color: #6c4ef5 !important;
+	color: #fff !important;
+}
+/* Choose a Template — the design source (ChargeForms Screens.dc.html,
+   `isNewForm`) is a 210px category sidebar beside the template grid with
+   20px between them, not a horizontal pill row above the grid. The
+   sidebar is an 8px-padded card; each category is a row with its own
+   count; the grid is auto-fill minmax(228px, 1fr) at 13px gaps. */
+.chargeforms-wrap .chargeforms-template-shell {
+	display: grid;
+	grid-template-columns: 210px minmax(0, 1fr);
+	gap: 20px;
+	align-items: start;
+}
+.chargeforms-wrap .chargeforms-template-categories {
+	display: block;
+	background: #fff;
+	border: 1px solid #dadbdd;
+	border-radius: 8px;
+	padding: 8px;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+	margin: 0;
+}
+.chargeforms-wrap .chargeforms-template-categories-head {
+	font-size: 11px;
+	font-weight: 700;
+	color: #909399;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	padding: 8px 11px 9px;
+}
+.chargeforms-wrap .chargeforms-template-categories .chargeforms-template-category-btn {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	text-align: left;
+	padding: 8px 11px !important;
+	border: none !important;
+	background: none !important;
+	border-radius: 7px !important;
+	font-size: 12.5px !important;
+	font-weight: 500;
+	color: #42444a;
+	cursor: pointer;
+	margin: 1px 0 !important;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+.chargeforms-wrap .chargeforms-template-categories .chargeforms-template-category-btn:hover {
+	background: #f2effe !important;
+	color: #6c4ef5;
+}
+.chargeforms-wrap .chargeforms-template-categories .chargeforms-template-category-btn.is-active {
+	background: #f2effe !important;
+	color: #6c4ef5 !important;
+	font-weight: 600;
+}
+.chargeforms-wrap .chargeforms-template-category-count {
+	margin-left: auto;
+	font-size: 11px;
+	color: #909399;
+}
+.chargeforms-wrap .chargeforms-template-categories .chargeforms-template-category-btn.is-active .chargeforms-template-category-count {
+	color: #6c4ef5;
+}
+.chargeforms-wrap .chargeforms-template-grid {
+	grid-template-columns: repeat(auto-fill, minmax(228px, 1fr)) !important;
+	gap: 13px !important;
+}
+.chargeforms-wrap .chargeforms-new-form-grid {
+	gap: 14px !important;
+}
+.chargeforms-wrap .chargeforms-template-cat-tag {
+	font-size: 10.5px !important;
+	font-weight: 700 !important;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: #909399;
+}
+.chargeforms-wrap .chargeforms-pack-section-head {
+	border-radius: 8px !important;
+}
+.chargeforms-wrap .chargeforms-new-form-card-btn {
+	background: #6c4ef5 !important;
+	border-color: #6c4ef5 !important;
+	color: #fff !important;
+	border-radius: 7px !important;
+}
+/* Real bug found live: admin.css's .chargeforms-new-form-card h3/p and
+   the dashed icon box are styled for a WHITE card (dark heading, gray
+   body text, gray dashed border) — those rules are more specific than
+   this violet card's inherited `color: #fff`, so the "New Blank Form"
+   card's own text/icon were rendering dark-on-violet, nearly unreadable.
+   Both need an explicit override here, not just the button shell. */
+.chargeforms-wrap .chargeforms-new-form-card-btn h3,
+.chargeforms-wrap .chargeforms-new-form-card-btn p {
+	color: #fff !important;
+}
+.chargeforms-wrap .chargeforms-new-form-card-btn .chargeforms-new-form-card-icon-dashed {
+	background: rgba(255, 255, 255, 0.16) !important;
+	border-color: rgba(255, 255, 255, 0.6) !important;
+	color: #fff !important;
+}
+
+/* ========== GLOBAL SETTINGS ========== */
+.chargeforms-wrap .chargeforms-settings-shell {
+	grid-template-columns: 232px minmax(0, 1fr) !important;
+	gap: 20px !important;
+}
+.chargeforms-wrap .chargeforms-settings-nav {
+	border-radius: 8px !important;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+	background: #fff;
+	border: 1px solid #dadbdd !important;
+}
+.chargeforms-wrap .chargeforms-settings-nav a.is-active {
+	background: #f2effe !important;
+	color: #6c4ef5 !important;
+}
+.chargeforms-wrap .chargeforms-settings-nav a:hover:not(.is-active) {
+	background: #ffffff;
+	color: #5a3ee0;
+}
+/* The design's right column is a plain vertical stack of section cards
+   (ChargeForms Screens.dc.html, `isSettings`: `display:flex;
+   flex-direction:column; gap:18px`) — NOT a card itself. This wrapper
+   used to carry its own white background, border, radius, shadow and
+   22px padding, so every section rendered as a card nested inside
+   another card. The section cards inside provide the only card
+   styling, exactly as the design draws it. */
+.chargeforms-wrap .chargeforms-settings-content {
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 18px !important;
+	padding: 0 !important;
+	background: none !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+/* Form Settings reuses this same shell but the design gives it a
+   narrower 200px nav column (`isFormSettings`), against Global
+   Settings' own 232px. */
+.chargeforms-wrap .chargeforms-form-settings-shell.chargeforms-settings-shell,
+.chargeforms-wrap .chargeforms-form-settings-wrap .chargeforms-settings-shell {
+	grid-template-columns: 200px minmax(0, 1fr) !important;
+}
+/* Was 11px all-caps muted-gray — a real, confirmed visual mismatch
+   against Tools_Page's own nav headings (bold 15px title-case, full-
+   opacity ink), spotted by direct side-by-side screenshot comparison.
+   Matched to Tools' weight here; the icon-square + description rows
+   underneath (admin.css's .chargeforms-settings-nav-label/-desc)
+   already picked up Tools' styling directly. */
+.chargeforms-wrap .chargeforms-settings-nav-heading-label {
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	text-transform: none !important;
+	letter-spacing: normal !important;
+	color: #1e1f21 !important;
+}
+.chargeforms-wrap .chargeforms-settings-subtabs a.is-active {
+	color: #6c4ef5 !important;
+	border-bottom-color: #6c4ef5 !important;
+}
+
+/* ========== FORM SETTINGS ========== */
+.chargeforms-wrap .chargeforms-form-settings-head h1 {
+	font-size: 22px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.01em;
+}
+.chargeforms-wrap .chargeforms-form-settings-back {
+	color: #6c4ef5 !important;
+}
+.chargeforms-wrap .chargeforms-form-section-label {
+	font-size: 11px !important;
+	font-weight: 700 !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.06em !important;
+	color: #909399 !important;
+}
+
+/* ========== TOOLS ========== */
+.chargeforms-wrap .chargeforms-tools-shell {
+	grid-template-columns: 280px minmax(0, 1fr) !important;
+}
+.chargeforms-wrap .chargeforms-tools-nav-link.is-active {
+	background: #f2effe !important;
+}
+.chargeforms-wrap .chargeforms-tools-nav-link.is-active .chargeforms-tools-nav-icon {
+	background: #6c4ef5 !important;
+	color: #fff !important;
+}
+.chargeforms-wrap .chargeforms-tools-overview-card {
+	border-radius: 8px !important;
+	border: 1px solid #dadbdd !important;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+.chargeforms-wrap .chargeforms-tools-overview-card:hover {
+	border-color: #e1d8fd !important;
+}
+.chargeforms-wrap .chargeforms-migrator-source {
+	border-radius: 8px !important;
+	border: 1px solid #dadbdd !important;
+}
+.chargeforms-wrap .chargeforms-activity-list,
+.chargeforms-wrap .chargeforms-log-list {
+	border-radius: 8px !important;
+}
+.chargeforms-wrap .chargeforms-log-item:hover,
+.chargeforms-wrap .chargeforms-activity-list li:hover {
+	background: #ffffff;
+}
+
+/* Integrations shell — the design has no card wrapping the toolbar and
+   grid (ChargeForms Screens.dc.html, `isIntegrations`): a search +
+   category row with 9px gaps and an 18px bottom margin, then the grid,
+   both sitting directly on the page background. */
+.chargeforms-wrap .chargeforms-integrations-shell {
+	background: none;
+	border: none;
+	box-shadow: none;
+	padding: 0;
+}
+.chargeforms-wrap .chargeforms-integrations-shell .chargeforms-list-toolbar {
+	margin: 0 0 18px !important;
+	padding: 0 !important;
+	background: none !important;
+	border: none !important;
+	box-shadow: none !important;
+	gap: 9px !important;
+}
+
+/* ========== INTEGRATIONS ========== */
+.chargeforms-wrap .chargeforms-integrations-grid {
+	gap: 14px !important;
+}
+.chargeforms-wrap .chargeforms-integration-card {
+	border-radius: 8px !important;
+	padding: 17px !important;
+	border: 1px solid #dadbdd !important;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+	background: #fff;
+	transition: border-color 160ms ease-out;
+}
+.chargeforms-wrap .chargeforms-integration-card.is-connected {
+	border-color: #dadbdd !important;
+}
+.chargeforms-wrap .chargeforms-module-status.is-on {
+	color: #00805c !important;
+	background: #e6f7f2 !important;
+	border-radius: 999px !important;
+	font-size: 11.5px !important;
+	font-weight: 600 !important;
+	padding: 2px 8px !important;
+}
+.chargeforms-wrap .chargeforms-module-status.is-off {
+	color: #909399 !important;
+	background: #f2f2f2 !important;
+	border-radius: 999px !important;
+	font-size: 11.5px !important;
+	font-weight: 600 !important;
+	padding: 2px 8px !important;
+}
+.chargeforms-wrap .chargeforms-integration-card-head h3 {
+	font-size: 15px !important;
+	font-weight: 700 !important;
+}
+
+/* ========== SUPPORT / LICENSE ========== */
+.chargeforms-wrap .chargeforms-support-card,
+.chargeforms-wrap .chargeforms-license-pro-card {
+	border-radius: 8px !important;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+	border: 1px solid #dadbdd !important;
+	background: #fff;
+}
+.chargeforms-wrap .chargeforms-license-pro-star {
+	background: #fcecc4 !important;
+	color: #8a6d2f !important;
+	border-radius: 8px !important;
+}
+/* Support / Tools card metrics from the design source (ChargeForms
+   Screens.dc.html, `isSupport` / `isTools`): the two-up card rows are
+   1fr 1fr at 18px gaps with 22px card padding; the guides grid is
+   auto-fill minmax(240px, 1fr) at 14px gaps with 17px cards; Tools'
+   overview cards are 20px-padded with a 32px icon chip. */
+.chargeforms-wrap .chargeforms-support-grid {
+	gap: 14px !important;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) !important;
+}
+.chargeforms-wrap .chargeforms-support-card {
+	padding: 22px !important;
+}
+.chargeforms-wrap .chargeforms-guide-item {
+	border-radius: 7px !important;
+	padding: 17px !important;
+}
+.chargeforms-wrap .chargeforms-tools-card-grid {
+	gap: 18px !important;
+}
+.chargeforms-wrap .chargeforms-tools-overview-card {
+	padding: 20px !important;
+}
+.chargeforms-wrap .chargeforms-tools-overview-card .chargeforms-tools-nav-icon,
+.chargeforms-wrap .chargeforms-tools-overview-card .chargeforms-tools-card-icon {
+	width: 32px !important;
+	height: 32px !important;
+	border-radius: 8px !important;
+}
+.chargeforms-wrap .chargeforms-guide-item:hover {
+	background: #f2effe !important;
+}
+
+/* Underline tabs (Reports sub-tabs, Global Settings sub-tabs) — literal
+   values from the design source (ChargeForms Screens.dc.html's own
+   reportTabs style): 11px 15px padding, 13px text, 3px gaps, 500/600
+   weight, #606266 → #6c4ef5 on active, and a 2px violet inset underline
+   rather than the build's 10px 4px + 20px right-margin spacing. */
+.chargeforms-wrap .chargeforms-underline-tabs {
+	gap: 3px !important;
+}
+.chargeforms-wrap .chargeforms-underline-tabs a,
+.chargeforms-wrap .chargeforms-underline-tabs span.chargeforms-tabs-disabled {
+	padding: 11px 15px !important;
+	margin-right: 0 !important;
+	font-size: 13px !important;
+}
+.chargeforms-wrap .chargeforms-underline-tabs a.is-active {
+	color: #6c4ef5 !important;
+	font-weight: 600 !important;
+}
+
+/* ========== UNDERLINE TABS ========== */
+.chargeforms-wrap .chargeforms-underline-tabs a.is-active::after {
+	background: #6c4ef5 !important;
+}
+.chargeforms-wrap .chargeforms-underline-tabs a.is-active {
+	color: #6c4ef5 !important;
+}
+
+/* ========== PAGINATION / FOOTER ========== */
+.chargeforms-wrap .chargeforms-pagination-total,
+.chargeforms-wrap .chargeforms-page-of {
+	font-size: 12.5px !important;
+	color: #909399 !important;
+}
+.chargeforms-wrap .chargeforms-page-number.is-current,
+.chargeforms-wrap .chargeforms-page-current {
+	background: #6c4ef5 !important;
+	color: #fff !important;
+	border-radius: 6px !important;
+}
+
+/* ========== PRO / WARNING CHIPS ========== */
+.chargeforms-wrap .chargeforms-pro-notice,
+.chargeforms-wrap .chargeforms-pro-upsell {
+	background: #fff6e0 !important;
+	border: 1px solid #f7e2b0 !important;
+	color: #7a5f28 !important;
+	border-radius: 8px !important;
+}
+.chargeforms-wrap .chargeforms-badge-soon {
+	background: #fcecc4 !important;
+	color: #8a6d2f !important;
+	border-radius: 4px !important;
+	font-size: 10.5px !important;
+	font-weight: 700 !important;
+}
+.chargeforms-wrap .chargeforms-badge-new {
+	background: #f2effe !important;
+	color: #6c4ef5 !important;
+	border-radius: 4px !important;
+	font-size: 10.5px !important;
+	font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   PIXEL-LOCK PASS — live Screens.dc.html values (CLAUDE_CODE_PROMPT.md
+   authority order #1 beats the README token table): page head, Forms list
+   table, green 34x20 status toggle, zebra rows, Tools/Integrations/Settings
+   fine-tune.
+   ========================================================================== */
+
+/* --- Page heads (design: title 23px, sub 13px, head sits on 24px gutter) --- */
+.chargeforms-wrap .chargeforms-payments-topbar {
+	gap: 14px !important;
+}
+.chargeforms-wrap .chargeforms-page-head {
+	margin: 0 0 20px !important;
+	align-items: center !important;
+}
+.chargeforms-wrap .chargeforms-reports-page-head {
+	margin: 0 0 16px !important;
+	gap: 14px !important;
+}
+.chargeforms-wrap .chargeforms-page-head h1 {
+	margin: 0 0 3px !important;
+}
+.chargeforms-wrap .chargeforms-page-title-block {
+	margin: 0 0 20px !important;
+}
+.chargeforms-wrap .chargeforms-entries-form-head {
+	margin: 0 0 18px !important;
+}
+.chargeforms-wrap .chargeforms-form-settings-head {
+	margin: 0 0 18px !important;
+}
+
+/* "+ Add New Form" — Screens.dc.html: 10px 17px / 13.5px 600 / radius 7,
+   hover #5638d8 (the .dc.html's own style-hover, distinct from R2 #5a3ee0). */
+.chargeforms-wrap .chargeforms-page-head .chargeforms-btn-icon.button {
+	padding: 10px 17px !important;
+	font-size: 13.5px !important;
+	border-radius: 7px !important;
+	background: #6c4ef5 !important;
+	border-color: #6c4ef5 !important;
+	line-height: 1.25 !important;
+	height: auto !important;
+}
+.chargeforms-wrap .chargeforms-page-head .chargeforms-btn-icon.button:hover {
+	background: #5638d8 !important;
+	border-color: #5638d8 !important;
+}
+
+/* --- Forms list table (Screens.dc.html: th 10/14 11px uppercase, td 13/14) --- */
+.chargeforms-wrap .chargeforms-forms-table th,
+.chargeforms-wrap .chargeforms-forms-table td {
+	padding: 13px 14px !important;
+	vertical-align: top;
+	border-bottom: 1px solid #f0f0f1 !important;
+}
+.chargeforms-wrap .chargeforms-forms-table thead th {
+	padding: 10px 14px !important;
+	font-size: 11px !important;
+	font-weight: 700 !important;
+	color: #909399 !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.06em !important;
+	border-bottom: 1px solid #dadbdd !important;
+	white-space: nowrap;
+}
+.chargeforms-wrap .chargeforms-forms-table thead .chargeforms-col-id {
+	padding: 10px 14px 10px 16px !important;
+}
+.chargeforms-wrap .chargeforms-forms-table tbody tr:last-child td {
+	border-bottom: none !important;
+}
+/* Zebra — design alternates #fff / #fafbfd (odd row = #fff). */
+.chargeforms-wrap .chargeforms-forms-table tbody tr:nth-child(odd) {
+	background: #fff !important;
+}
+.chargeforms-wrap .chargeforms-forms-table tbody tr:nth-child(even) {
+	background: #ffffff !important;
+}
+.chargeforms-wrap .chargeforms-forms-table tbody tr:hover {
+	background: #f2effe !important;
+}
+.chargeforms-wrap .chargeforms-form-title {
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+	margin-bottom: 3px !important;
+	color: #16181d !important;
+}
+.chargeforms-wrap .chargeforms-forms-table .row-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 7px;
+	font-size: 11.5px !important;
+	color: #909399;
+}
+.chargeforms-wrap .chargeforms-forms-table .row-actions a {
+	color: #6c4ef5 !important;
+}
+.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-num {
+	font-size: 13px !important;
+	color: #606266 !important;
+}
+.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-num.chargeforms-col-entries {
+	color: #16181d !important;
+	font-weight: 600 !important;
+}
+.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-conv {
+	color: #6c4ef5 !important;
+	font-weight: 600 !important;
+}
+.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-updated {
+	font-size: 12.5px !important;
+	color: #909399 !important;
+}
+.chargeforms-wrap .chargeforms-forms-table .chargeforms-entries-count {
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	color: #16181d !important;
+}
+
+/* --- Forms Active/Inactive toggle — green 34x20 (design track/knob values) --- */
+.chargeforms-wrap .chargeforms-toggle-track {
+	width: 34px !important;
+	height: 20px !important;
+	border-radius: 999px !important;
+	background: #dadbdd !important;
+}
+.chargeforms-wrap .chargeforms-toggle-thumb {
+	width: 14px !important;
+	height: 14px !important;
+	top: 3px !important;
+	left: 3px !important;
+	border-radius: 50% !important;
+}
+.chargeforms-wrap .chargeforms-toggle.is-on .chargeforms-toggle-track {
+	background: #00b27f !important;
+}
+.chargeforms-wrap .chargeforms-toggle.is-on .chargeforms-toggle-thumb {
+	left: auto !important;
+	right: 3px !important;
+}
+.chargeforms-wrap .chargeforms-toggle-label {
+	font-size: 11.5px !important;
+	color: #606266 !important;
+	font-weight: 400 !important;
+}
+
+/* --- Forms list: design table cells (checkbox col, status col, created,
+   shortcode+meta under the title) + toolbar (search 220px + 2 selects) --- */
+.chargeforms-wrap .chargeforms-forms-table {
+	/* The design's table is content-sized (table-layout auto); .widefat.fixed
+	   forces fixed layout, and fixed layout with px column widths spreads any
+	   leftover table width proportionally across the fixed columns — which is
+	   why the numeric columns rendered ~12% wider than their spec values.
+	   Keeping fixed layout but letting ONLY the Form column be auto
+	   reproduces the design's exact column set (36 / form-flexible / 84 / 96
+	   / 83 / 81 / 136 / 130) while still filling the card. */
+	table-layout: fixed !important;
+}
+.chargeforms-wrap .chargeforms-forms-table thead tr {
+	/* Real mismatch found live: this off-white (#fafbfd) against the pure
+	   white card/rows around it (forms-list-refine.css's tbody tr
+	   background: #fff, .chargeforms-list-card's own white) reads as a visible seam,
+	   most obvious on mobile where the card's rounded corner meets this
+	   row's square-cornered fill. Plain white matches everything else. */
+	background: #fff !important;
+}
+.chargeforms-wrap .chargeforms-forms-table thead th {
+	padding: 10px 14px !important;
+}
+.chargeforms-wrap .chargeforms-forms-table tbody td {
+	/* Design cells are 13px 14px (cb: 13px 0 13px 16px, created:
+	   13px 16px 13px 14px) and vertically centered against the tall Form
+	   cell — the older 14px 16px + vertical-align top layout here made rows
+	   127px tall and floated the numeric values. */
+	padding: 13px 14px !important;
+	vertical-align: middle !important;
+}
+.chargeforms-wrap .chargeforms-forms-table thead th.chargeforms-col-num,
+.chargeforms-wrap .chargeforms-forms-table thead th.chargeforms-col-entries,
+.chargeforms-wrap .chargeforms-forms-table thead th.chargeforms-col-created {
+	font-size: 11px !important;
+	color: #909399 !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.06em !important;
+}
+.chargeforms-wrap .chargeforms-forms-table thead th.chargeforms-col-num.chargeforms-col-entries {
+	/* Must out-spec the body rule .chargeforms-col-num.chargeforms-col-entries
+	   (#16181d/600) which also matches this header cell. */
+	color: #909399 !important;
+	font-weight: 700 !important;
+}
+.chargeforms-wrap .chargeforms-forms-table thead .chargeforms-col-cb {
+	width: 36px !important;
+	text-align: center !important;
+	padding: 10px 0 10px 16px !important;
+}
+.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-cb {
+	width: 36px !important;
+	padding: 13px 0 13px 16px !important;
+}
+.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-cb input[type="checkbox"] {
+	/* WP core gives checkboxes a left/right margin (8px/4px); the design's
+	   plain checkbox sits flush so the 36px column stays 36px and the header
+	   checkbox centers under text-align:center. */
+	margin: 0 !important;
+}
+.chargeforms-wrap .chargeforms-status-cell {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+}
+.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-created {
+	padding: 13px 16px 13px 14px !important;
+	font-size: 12.5px !important;
+	color: #909399 !important;
+	white-space: nowrap;
+}
+.chargeforms-wrap .chargeforms-form-title {
+	color: #1e1f21 !important;
+	text-decoration: none !important;
+	/* Design title box is 18px tall (13.5px text at ~1.33); WP admin's 1.4
+	   line-height makes it 20px and adds ~2px to every row. */
+	line-height: 18px !important;
+}
+.chargeforms-wrap .chargeforms-form-title:hover {
+	color: #5638d8 !important;
+}
+.chargeforms-wrap .chargeforms-form-meta {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	flex-wrap: wrap;
+}
+.chargeforms-wrap .chargeforms-form-meta-text {
+	font-size: 11px !important;
+	color: #909399 !important;
+	/* WP's .widefat td rule leaves a stale 1.5 line-height on the span
+	   (19.5px at 13px); the design renders this at 15px. */
+	line-height: 15px !important;
+}
+.chargeforms-wrap .chargeforms-shortcode-chip code {
+	/* Design code chip box is 19px tall (11px text, tight 13px line-height,
+	   2px 6px padding, 1px border); WP's 1.4 line-height makes it ~21px. */
+	line-height: 13px !important;
+}
+.chargeforms-wrap .chargeforms-forms-table .row-actions {
+	/* Design actions line is 15px tall (11.5px text, ~1.3 line-height); WP's
+	   list-table 1.4 line-height plus its 2px padding-top make it 17px+. */
+	line-height: 15px !important;
+	padding: 0 !important;
+	align-items: center !important;
+}
+
+/* Column widths — measured live from Screens.dc.html (content-sized table):
+   cb 36, form flexible, fields 84, entries 96, views 83, conv 81, status
+   136, created 130. The Form column is width:auto so it absorbs all the
+   slack and the row actions stay on one line (row ≈ 89px, no wrap). */
+.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-form {
+	width: auto !important;
+}
+.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-fields {
+	width: 84px !important;
+}
+.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-entries {
+	width: 96px !important;
+}
+.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-views {
+	width: 83px !important;
+}
+.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-conv {
+	width: 81px !important;
+}
+.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-status {
+	width: 136px !important;
+}
+.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-created {
+	width: 130px !important;
+}
+
+/* Forms list toolbar — Screens.dc.html: search 220px + All statuses/All time
+   selects + "n items", 13px 16px padding, border-bottom #dadbdd. */
+.chargeforms-wrap .chargeforms-list-card .chargeforms-list-toolbar {
+	display: flex !important;
+	align-items: center !important;
+	gap: 9px !important;
+	padding: 13px 16px !important;
+	border-bottom: 1px solid #dadbdd !important;
+	margin: 0 !important;
+	flex-wrap: wrap;
+}
+.chargeforms-wrap .chargeforms-list-toolbar .chargeforms-toolbar-search {
+	width: 220px !important;
+	padding: 8px 11px !important;
+	line-height: normal !important;
+	border: 1px solid #dadbdd !important;
+	border-radius: 7px !important;
+	font-size: 13px !important;
+	line-height: 1.4 !important;
+	background: #fff !important;
+	color: #606266 !important;
+	outline: none !important;
+	box-shadow: none !important;
+	height: auto !important;
+	min-height: 0 !important;
+}
+.chargeforms-wrap .chargeforms-list-toolbar .chargeforms-toolbar-search::placeholder {
+	color: #909399 !important;
+	opacity: 1;
+}
+.chargeforms-wrap .chargeforms-toolbar-select {
+	padding: 8px 11px !important;
+	line-height: normal !important;
+	border: 1px solid #dadbdd !important;
+	border-radius: 7px !important;
+	font-size: 13px !important;
+	line-height: 1.4 !important;
+	background: #fff !important;
+	color: #606266 !important;
+	height: auto !important;
+	min-height: 0 !important;
+}
+.chargeforms-wrap .chargeforms-toolbar-range {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-basis: 100%;
+}
+.chargeforms-wrap .chargeforms-toolbar-range[hidden] {
+	display: none;
+}
+.chargeforms-wrap .chargeforms-toolbar-range input[type="date"] {
+	padding: 7px 11px !important;
+	border: 1px solid #dadbdd !important;
+	border-radius: 7px !important;
+	font-size: 13px !important;
+	background: #fff !important;
+	height: auto !important;
+}
+.chargeforms-wrap .chargeforms-toolbar-range .button {
+	padding: 7px 14px !important;
+	font-size: 13px !important;
+}
+@media (max-width: 600px) {
+	.chargeforms-wrap .chargeforms-list-card .chargeforms-list-toolbar .chargeforms-toolbar-search,
+	.chargeforms-wrap .chargeforms-list-card .chargeforms-list-toolbar .chargeforms-toolbar-select {
+		width: 100% !important;
+	}
+}
+
+/* Mobile administration: keep dense data inside its own viewport.  The
+ * desktop table columns are useful on large screens, but allowing their
+ * intrinsic width to escape the card creates page-level horizontal scrolling
+ * on phones.  Forms keeps the decision-making columns and moves secondary
+ * metrics into the form detail screen; Entries remains horizontally
+ * scrollable inside its card rather than shifting the whole admin page. */
+@media (max-width: 782px) {
+	.chargeforms-wrap {
+		max-width: 100%;
+		overflow-x: clip;
+	}
+
+	.chargeforms-wrap .chargeforms-topbar {
+		max-width: 100%;
+		overflow: hidden;
+	}
+
+	.chargeforms-wrap .chargeforms-topbar-nav {
+		min-width: 0;
+		max-width: 100%;
+		overscroll-behavior-inline: contain;
+	}
+
+	.chargeforms-wrap .chargeforms-table-scroll {
+		width: 100%;
+		max-width: 100%;
+		overflow-x: auto;
+		overscroll-behavior-inline: contain;
+	}
+
+	.chargeforms-wrap .chargeforms-forms-table {
+		min-width: 0 !important;
+		width: 100% !important;
+		table-layout: auto !important;
+	}
+
+	.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-cb {
+		width: 34px !important;
+	}
+
+	.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-form {
+		width: auto !important;
+		min-width: 170px;
+	}
+
+	.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-fields,
+	.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-views,
+	.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-conv {
+		display: none;
+	}
+
+	.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-entries,
+	.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-status {
+		width: auto !important;
+		white-space: nowrap;
+	}
+
+	.chargeforms-wrap .chargeforms-forms-table .chargeforms-col-created {
+		width: auto !important;
+		white-space: nowrap;
+	}
+
+	.chargeforms-wrap .chargeforms-entries-table {
+		min-width: 640px;
+	}
+
+	.chargeforms-wrap .chargeforms-form-settings .chargeforms-table-scroll,
+	.chargeforms-wrap .chargeforms-settings-content .chargeforms-table-scroll {
+		max-width: 100%;
+	}
+}
+
+/* Support uses the same guidance-first hierarchy as the rest of the product:
+ * compact icon-led cards, readable steps and one clear contact action. */
+.chargeforms-support-wrap .chargeforms-support-columns {
+	gap: 16px;
+	align-items: stretch;
+}
+.chargeforms-support-wrap .chargeforms-support-card {
+	border: 1px solid var(--fc-border-light, #f0f0f1);
+	border-radius: var(--fc-radius-lg, 8px);
+	background: var(--fc-surface, #fff);
+	box-shadow: var(--fc-shadow-xs, 0 1px 2px rgba(15, 23, 42, .04));
+}
+.chargeforms-support-wrap .chargeforms-support-card-head {
+	gap: 10px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--fc-border-light, #f0f0f1);
+}
+.chargeforms-support-wrap .chargeforms-support-card-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 10px;
+}
+.chargeforms-support-wrap .chargeforms-support-card-icon svg {
+	width: 17px;
+	height: 17px;
+	stroke-width: 1.8;
+}
+.chargeforms-support-wrap .chargeforms-support-steps li::marker {
+	color: var(--fc-primary, #6c4ef5);
+	font-weight: 700;
+}
+
+/* Forms and Entries: make the tables read as work surfaces rather than raw
+ * WordPress lists.  Keep the data model and actions intact; this is only the
+ * shared presentation layer. */
+.chargeforms-forms-wrap .chargeforms-page-head,
+.chargeforms-entries-wrap .chargeforms-page-head {
+	margin-bottom: 16px;
+}
+.chargeforms-forms-wrap .chargeforms-list-card,
+.chargeforms-entries-wrap .chargeforms-entries-panel {
+	overflow: hidden;
+	border: 1px solid var(--fc-border-light, #f0f0f1);
+	border-radius: var(--fc-radius-lg, 8px);
+	background: var(--fc-surface, #fff);
+	box-shadow: var(--fc-shadow-xs, 0 1px 2px rgba(15, 23, 42, .04));
+}
+.chargeforms-forms-wrap .chargeforms-list-toolbar,
+.chargeforms-entries-wrap .chargeforms-entries-toolbar {
+	background: var(--fc-surface, #fff);
+}
+.chargeforms-forms-wrap .chargeforms-forms-table thead th,
+.chargeforms-entries-wrap .chargeforms-entries-table thead th,
+.chargeforms-entries-wrap .chargeforms-entries-table thead td {
+	background: var(--fc-canvas-bg-alt, #f5f7fa);
+	color: var(--fc-muted, #606266);
+	font-size: var(--fc-text-2xs, 11px);
+	font-weight: 700;
+	letter-spacing: .055em;
+	text-transform: uppercase;
+}
+.chargeforms-forms-wrap .chargeforms-forms-table tbody tr,
+.chargeforms-entries-wrap .chargeforms-entries-table tbody tr {
+	transition: background-color var(--fc-motion-fast, 100ms) var(--fc-ease, ease-out);
+}
+.chargeforms-forms-wrap .chargeforms-forms-table tbody tr:hover,
+.chargeforms-entries-wrap .chargeforms-entries-table tbody tr:hover {
+	background: var(--fc-primary-50, #f2effe) !important;
+}
+.chargeforms-forms-wrap .chargeforms-form-title,
+.chargeforms-entries-wrap .chargeforms-entries-table .chargeforms-col-id {
+	font-variant-numeric: tabular-nums;
+}
+.chargeforms-forms-wrap .chargeforms-forms-table .row-actions a,
+.chargeforms-entries-wrap .chargeforms-icon-action {
+	transition: color var(--fc-motion-fast, 100ms) var(--fc-ease, ease-out), background-color var(--fc-motion-fast, 100ms) var(--fc-ease, ease-out);
+}
+.chargeforms-entries-wrap .chargeforms-icon-action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border-radius: var(--fc-radius-md, 7px);
+}
+.chargeforms-entries-wrap .chargeforms-icon-action:hover,
+.chargeforms-entries-wrap .chargeforms-icon-action:focus-visible {
+	background: var(--fc-primary-50, #f2effe);
+	color: var(--fc-primary, #6c4ef5);
+}
+
+/* Utility screens: settings, tools and integrations share one calm surface
+ * treatment so configuration does not feel like a different application. */
+.chargeforms-settings-wrap .chargeforms-settings-nav,
+.chargeforms-tools-wrap .chargeforms-tools-nav {
+	border: 1px solid var(--fc-border-light, #f0f0f1);
+	background: var(--fc-surface, #fff);
+	box-shadow: var(--fc-shadow-xs, 0 1px 2px rgba(15, 23, 42, .04));
+}
+.chargeforms-settings-wrap .chargeforms-settings-nav a,
+.chargeforms-tools-wrap .chargeforms-tools-nav a {
+	transition: color var(--fc-motion-fast, 100ms) var(--fc-ease, ease-out), background-color var(--fc-motion-fast, 100ms) var(--fc-ease, ease-out);
+}
+.chargeforms-settings-wrap .chargeforms-settings-content,
+.chargeforms-tools-wrap .chargeforms-tools-content {
+	min-width: 0;
+}
+.chargeforms-settings-wrap .chargeforms-card,
+.chargeforms-tools-wrap .chargeforms-card,
+.chargeforms-integrations-wrap .chargeforms-integration-card {
+	border: 1px solid var(--fc-border-light, #f0f0f1);
+	box-shadow: var(--fc-shadow-xs, 0 1px 2px rgba(15, 23, 42, .04));
+}
+.chargeforms-integrations-wrap .chargeforms-integrations-grid {
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	gap: 14px;
+}
+.chargeforms-integrations-wrap .chargeforms-integration-card {
+	transition: border-color var(--fc-motion-fast, 100ms) var(--fc-ease, ease-out), box-shadow var(--fc-motion-fast, 100ms) var(--fc-ease, ease-out), transform var(--fc-motion-fast, var(--fc-ease));
+}
+.chargeforms-integrations-wrap .chargeforms-integration-card:hover {
+	border-color: var(--fc-primary-100, #e1d8fd);
+	box-shadow: var(--fc-shadow-sm, 0 1px 3px rgba(15, 23, 42, .06));
+}
+.chargeforms-integrations-wrap .chargeforms-integration-card.is-connected {
+	border-color: var(--fc-success, #00b27f);
+}
+
+/* Shared visual language for feature tiers and icon-led states. Keep these
+ * rules global so Forms, Reports, Settings and Bookings communicate the same
+ * Free/Pro boundary instead of each screen inventing its own badge treatment. */
+.chargeforms-wrap .chargeforms-pro-badge,
+.chargeforms-wrap .chargeforms-pro-badge-inline {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 18px;
+	padding: 2px 7px;
+	border: 1px solid var(--fc-primary-100, #e1d8fd);
+	border-radius: 999px;
+	background: var(--fc-primary-50, #f2effe);
+	color: var(--fc-primary-dark, #5a3ee0);
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: .06em;
+	line-height: 1;
+	text-transform: uppercase;
+}
+.chargeforms-wrap .chargeforms-badge-soon {
+	display: inline-flex;
+	align-items: center;
+	min-height: 18px;
+	padding: 2px 7px;
+	border: 1px solid #e5e7eb;
+	border-radius: 999px;
+	background: #f8fafc;
+	color: #64748b;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: .04em;
+	line-height: 1;
+	text-transform: uppercase;
+}
+.chargeforms-wrap .chargeforms-empty-state > svg,
+.chargeforms-wrap .chargeforms-empty-state-hero > svg,
+.chargeforms-wrap .chargeforms-empty-state-compact > svg {
+	display: block;
+	width: 30px;
+	height: 30px;
+	margin: 0 auto 12px;
+	padding: 9px;
+	border: 1px solid var(--fc-primary-100, #e1d8fd);
+	border-radius: 12px;
+	background: var(--fc-primary-50, #f2effe);
+	color: var(--fc-primary, #6c4ef5);
+	stroke-width: 1.8;
+}
+.chargeforms-wrap .chargeforms-card-head svg,
+.chargeforms-wrap .chargeforms-page-head svg,
+.chargeforms-wrap .chargeforms-reports-category-icon svg {
+	width: 18px;
+	height: 18px;
+	stroke-width: 1.8;
+}
+
+/* Dashboard/report hierarchy: the data is already real; these rules make
+ * the first useful action and the most important number visually dominant. */
+.chargeforms-dashboard-wrap .chargeforms-dashboard-range-row,
+.chargeforms-reports-wrap .chargeforms-reports-filterbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	min-width: 0;
+}
+.chargeforms-dashboard-wrap .chargeforms-dashboard-range-label,
+.chargeforms-reports-wrap .chargeforms-reports-heading {
+	margin: 0;
+	color: var(--fc-ink, #16181d);
+	font-size: var(--fc-text-xl, 19px);
+	font-weight: 700;
+	letter-spacing: -.01em;
+}
+.chargeforms-dashboard-wrap .chargeforms-dashboard-columns {
+	align-items: start;
+	gap: 20px;
+}
+.chargeforms-dashboard-wrap .chargeforms-dashboard-main,
+.chargeforms-dashboard-wrap .chargeforms-dashboard-side {
+	min-width: 0;
+}
+.chargeforms-dashboard-wrap .chargeforms-dashboard-side .chargeforms-card,
+.chargeforms-reports-wrap .chargeforms-card {
+	box-shadow: var(--fc-shadow-xs, 0 1px 2px rgba(15, 23, 42, .04));
+}
+.chargeforms-dashboard-wrap .chargeforms-dashboard-quick-actions {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+}
+.chargeforms-dashboard-wrap .chargeforms-dashboard-quick-actions .button {
+	min-width: 0;
+	width: 100%;
+	justify-content: center;
+	text-align: center;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	line-height: 1.25;
+}
+.chargeforms-dashboard-wrap .chargeforms-dashboard-quick-actions .button:nth-child(3) {
+	grid-column: 1 / -1;
+}
+.chargeforms-reports-wrap .chargeforms-reports-filterbar {
+	padding: 12px 16px;
+	border: 1px solid var(--fc-border-light, #f0f0f1);
+	border-radius: var(--fc-radius-lg, 8px);
+	background: var(--fc-surface, #fff);
+}
+.chargeforms-reports-wrap .chargeforms-stat-number,
+.chargeforms-dashboard-wrap .chargeforms-stat-number {
+	font-variant-numeric: tabular-nums;
+}
+@media (max-width: 782px) {
+	.chargeforms-dashboard-wrap .chargeforms-dashboard-range-row,
+	.chargeforms-reports-wrap .chargeforms-reports-filterbar {
+		align-items: stretch;
+		flex-direction: column;
+	}
+	.chargeforms-dashboard-wrap .chargeforms-dashboard-quick-actions {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* --- Zebra for Entries + Payments tables (design alternates #fff/#fafbfd) --- */
+.chargeforms-wrap .wp-list-table.striped > tbody > tr:nth-child(odd),
+.chargeforms-wrap .chargeforms-entries-table tbody tr:nth-child(odd),
+.chargeforms-wrap .chargeforms-payments-table tbody tr:nth-child(odd) {
+	background: #fff !important;
+}
+.chargeforms-wrap .chargeforms-entries-table tbody tr:nth-child(even),
+.chargeforms-wrap .chargeforms-payments-table tbody tr:nth-child(even) {
+	background: #ffffff !important;
+}
+.chargeforms-wrap .chargeforms-payments-table tbody tr:hover {
+	background: #f2effe !important;
+}
+/* The zebra rule above (:nth-child(odd), !important) has higher
+ * specificity than the plain hover rule every list table otherwise
+ * shares (admin.css's `.chargeforms-wrap .wp-list-table > tbody >
+ * tr:hover`, no !important) — a real, confirmed bug: hovering any
+ * ODD row (every other row, including row 1) on the Entries screen
+ * showed no highlight at all, because the white zebra background won
+ * outright. Matching the zebra selector's own specificity + :hover,
+ * with !important, is what it actually takes to beat it back on hover. */
+.chargeforms-wrap .wp-list-table.striped > tbody > tr:nth-child(odd):hover,
+.chargeforms-wrap .chargeforms-entries-table tbody tr:nth-child(odd):hover,
+.chargeforms-wrap .chargeforms-payments-table tbody tr:nth-child(odd):hover {
+	background: var(--fc-primary-soft) !important;
+}
+
+/* --- Entries stats deltas (design 12px / 500) --- */
+.chargeforms-wrap .chargeforms-entries-stat-delta {
+	font-weight: 500 !important;
+}
+
+/* --- Pagination footer (design 12px 16px; "1-6 of 6" #606266) + toolbar count --- */
+.chargeforms-wrap .chargeforms-list-card .chargeforms-pagination {
+	padding: 12px 16px !important;
+	font-size: 12.5px !important;
+}
+.chargeforms-wrap .chargeforms-pagination-total {
+	color: #606266 !important;
+}
+.chargeforms-wrap .chargeforms-toolbar-count {
+	margin-left: auto;
+	font-size: 12.5px;
+	color: #909399;
+	white-space: nowrap;
+}
+
+/* --- Global Settings sidebar (design: radius 8, items 8/11/8/16 + 7 radius) --- */
+.chargeforms-wrap .chargeforms-settings-nav {
+	border-radius: 8px !important;
+	padding: 8px !important;
+}
+.chargeforms-wrap .chargeforms-settings-nav a {
+	padding: 8px 11px 8px 16px !important;
+	border-radius: 7px !important;
+	font-size: 12.5px !important;
+	margin: 1px 0 !important;
+}
+.chargeforms-wrap .chargeforms-settings-nav a.is-active::before {
+	display: none;
+}
+.chargeforms-wrap .chargeforms-settings-nav a.is-active {
+	background: #f2effe !important;
+	color: #6c4ef5 !important;
+}
+
+/* --- Integrations cards (design: 17px pad, connected #dadbdd, 19px icons) --- */
+.chargeforms-wrap .chargeforms-integration-card {
+	padding: 17px !important;
+	border-radius: 8px !important;
+}
+.chargeforms-wrap .chargeforms-integration-card.is-connected {
+	border-color: #dadbdd !important;
+}
+.chargeforms-wrap .chargeforms-integration-icon svg,
+.chargeforms-wrap .chargeforms-integration-icon {
+	width: 19px !important;
+	height: 19px !important;
+	color: #606266 !important;
+}
+
+/* --- Tools: migrators (found violet tint / not-found gray) --- */
+.chargeforms-wrap .chargeforms-migrator-source {
+	border-radius: 8px !important;
+	padding: 14px !important;
+	border: 1px solid #c9bffc !important;
+	background: #faf9ff !important;
+	box-shadow: none;
+}
+.chargeforms-wrap .chargeforms-migrator-source.is-empty {
+	border-color: #dadbdd !important;
+	background: #fff !important;
+	opacity: 1;
+}
+
+/* --- Tools: API log code chips (200 / 429 / else) --- */
+.chargeforms-wrap .chargeforms-api-log-summary-list .chargeforms-status-pill {
+	font-size: 10.5px !important;
+	font-weight: 700 !important;
+	font-family: ui-monospace, monospace !important;
+	padding: 3px 7px !important;
+	border-radius: 4px !important;
+}
+.chargeforms-wrap .chargeforms-api-log-summary-list .chargeforms-status-pill.is-ok {
+	background: #e6f7f2 !important;
+	color: #00805c !important;
+}
+.chargeforms-wrap .chargeforms-api-log-summary-list .chargeforms-status-pill.is-warning {
+	background: #fff6e0 !important;
+	color: #8a6d2f !important;
+}
+.chargeforms-wrap .chargeforms-api-log-summary-list .chargeforms-status-pill.is-missing {
+	background: #ffe9e7 !important;
+	color: #c0392f !important;
+}
+
+
+/* ========== ENTRIES ========== */
+.chargeforms-entries-wrap .chargeforms-stat-grid {
+	gap: 14px !important;
+	margin: 0 0 18px !important;
+}
+.chargeforms-entries-wrap .chargeforms-stat-tile {
+	padding: 16px 18px !important;
+	gap: 0 !important;
+	border: 1px solid #dadbdd !important;
+	border-radius: 8px !important;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+	justify-content: center;
+}
+.chargeforms-entries-wrap .chargeforms-stat-tile:hover {
+	box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.04) !important;
+	border-color: #dadbdd !important;
+	transform: none !important;
+}
+.chargeforms-entries-wrap .chargeforms-stat-icon {
+	display: none !important;
+}
+.chargeforms-entries-wrap .chargeforms-stat-label {
+	order: 1;
+	font-size: 11px !important;
+	font-weight: 700 !important;
+	color: #909399 !important;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	line-height: 1.35;
+	margin: 0 !important;
+}
+.chargeforms-entries-wrap .chargeforms-stat-number {
+	order: 2;
+	font-size: 25px !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em;
+	color: #16181d !important;
+	margin: 5px 0 2px !important;
+	line-height: 1.15;
+}
+
+@media (max-width: 900px) {
+	.chargeforms-wrap .chargeforms-entries-stats {
+		grid-template-columns: repeat(2, 1fr) !important;
+	}
+	.chargeforms-wrap .chargeforms-stat-grid-4 {
+		grid-template-columns: repeat(2, 1fr) !important;
+	}
+}
+@media (max-width: 782px) {
+	.chargeforms-wrap .chargeforms-settings-shell,
+	.chargeforms-wrap .chargeforms-tools-shell {
+		grid-template-columns: 1fr !important;
+	}
+	.chargeforms-wrap .chargeforms-entries-stats {
+		grid-template-columns: 1fr !important;
+	}
+}
+
+/* Narrow admin windows should keep the page itself stable and make only the
+   data surface scroll. This prevents the Entries screenshot's table from
+   pushing the header, toolbar, and empty state off the right edge. */
+.chargeforms-entries-wrap,
+.chargeforms-entries-wrap .chargeforms-entries-panel,
+.chargeforms-entries-wrap .chargeforms-entries-form-head,
+.chargeforms-entries-wrap .chargeforms-entries-toolbar {
+	min-width: 0;
+}
+.chargeforms-entries-wrap .chargeforms-entries-panel {
+	overflow: hidden;
+}
+.chargeforms-entries-wrap .chargeforms-table-scroll {
+	max-width: 100%;
+	overflow-x: auto;
+}
+.chargeforms-entries-wrap .chargeforms-entries-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+.chargeforms-entries-wrap .chargeforms-entries-toolbar-right,
+.chargeforms-entries-wrap .chargeforms-entries-search-form {
+	min-width: 0;
+}
+.chargeforms-entries-wrap .chargeforms-entries-toolbar-right {
+	display: flex;
+	flex: 1 1 420px;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+}
+.chargeforms-entries-wrap .chargeforms-search-box {
+	max-width: 100%;
+}
+@media (max-width: 782px) {
+	.chargeforms-entries-wrap .chargeforms-entries-form-head {
+		padding-bottom: 14px;
+	}
+	.chargeforms-entries-wrap .chargeforms-entries-form-actions {
+		width: 100%;
+		margin-top: 10px;
+	}
+	.chargeforms-entries-wrap .chargeforms-entries-toolbar-right,
+	.chargeforms-entries-wrap .chargeforms-entries-search-form,
+	.chargeforms-entries-wrap .chargeforms-search-box {
+		width: 100%;
+	}
+	.chargeforms-entries-wrap .chargeforms-entries-toolbar-right {
+		justify-content: stretch;
+	}
+	.chargeforms-entries-wrap .chargeforms-entries-toolbar-right > * {
+		flex: 1 1 auto;
+	}
+}
+
+/* Brand tiles in the migrator stay crisp and intentional when the official
+   directory icon is available, while the existing Dashicon fallback keeps
+   the cards useful without network access. */
+.chargeforms-migrator-source-icon-logo,
+.chargeforms-tool-card-icon-logo {
+		background: #fff;
+		border-color: var(--fc-border-light, #e5e7eb);
+		box-shadow: 0 1px 2px rgba(15, 23, 42, .06);
+}
+.chargeforms-migrator-source-icon-logo img,
+.chargeforms-tool-card-icon-logo img {
+		width: 68%;
+		height: 68%;
+		object-fit: contain;
+}
+.chargeforms-migrator-source:hover .chargeforms-migrator-source-icon-logo {
+		border-color: var(--fc-primary-100, #dcd4ff);
+}

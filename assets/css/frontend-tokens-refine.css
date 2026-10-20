@@ -1,0 +1,306 @@
+/**
+ * Front-end visitor UI — exact control tokens from
+ * design_handoff_chargeforms/README.md + Front-End.dc.html.
+ * Covers all 6 visitor states: default, multi-step, validation errors,
+ * payment step, submitting, confirmation.
+ * Loaded after frontend.css (see Shortcode enqueue).
+ */
+.chargeforms-form {
+	--fc-accent: #6c4ef5;
+	--fc-accent-dark: #5a3ee0;
+	--fc-accent-soft: #f2effe;
+	--fc-border: #dadbdd;
+	--fc-danger: #d93025;
+	--fc-success: #1e7e34;
+	--fc-success-bg: #e6f4ea;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Inputs — 9×11 padding, 7px radius, 13px */
+.chargeforms-field input[type="text"],
+.chargeforms-field input[type="email"],
+.chargeforms-field input[type="number"],
+.chargeforms-field input[type="tel"],
+.chargeforms-field input[type="date"],
+.chargeforms-field input[type="url"],
+.chargeforms-field input[type="password"],
+.chargeforms-field select,
+.chargeforms-field textarea,
+.chargeforms-address-fields input,
+.chargeforms-address-fields select {
+	padding: 12px 14px !important;
+	border-radius: 8px !important;
+	font-size: 14.5px !important;
+	border: 1px solid #dadbdd !important;
+	background: #fafbfc !important;
+	color: #1e1f21 !important;
+	line-height: 1.4;
+	transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.chargeforms-field input:focus,
+.chargeforms-field select:focus,
+.chargeforms-field textarea:focus {
+	outline: none !important;
+	border-color: #6c4ef5 !important;
+	box-shadow: 0 0 0 4px #f2effe !important;
+}
+
+/* Labels */
+.chargeforms-field > label,
+.chargeforms-field-label,
+.chargeforms-label {
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+	color: #1e1f21 !important;
+	margin-bottom: 7px !important;
+}
+.chargeforms-required-mark,
+.chargeforms-field .req,
+.chargeforms-asterisk-left .chargeforms-field label:has(.req)::before {
+	color: #d93025 !important;
+}
+
+/* Help text */
+.chargeforms-help-below .chargeforms-field-help {
+	font-size: 12.5px !important;
+	color: #5f6368 !important;
+	margin-top: 6px !important;
+}
+
+/* Section break / form description */
+.chargeforms-section-break p {
+	font-size: 14.5px !important;
+	color: #5f6368 !important;
+	line-height: 1.5;
+}
+
+/* Submit / next — 15px pad, 15.5/600, radius 9 (Front-End.dc.html) */
+.chargeforms-submit,
+.chargeforms-step-next,
+.chargeforms-btn-primary {
+	padding: 15px !important;
+	font-size: 15.5px !important;
+	font-weight: 600 !important;
+	border-radius: 9px !important;
+	background: #6c4ef5 !important;
+	border: none !important;
+	color: #fff !important;
+	cursor: pointer;
+	transition: background 120ms ease;
+}
+.chargeforms-submit {
+	width: 100% !important;
+	text-align: center;
+}
+.chargeforms-step-actions .chargeforms-step-next {
+	flex: 1;
+}
+.chargeforms-submit:hover,
+.chargeforms-step-next:hover,
+.chargeforms-btn-primary:hover {
+	background: #5a3ee0 !important;
+}
+.chargeforms-submit:disabled,
+.chargeforms-step-next:disabled {
+	opacity: 0.65;
+	cursor: not-allowed;
+}
+
+.chargeforms-step-prev,
+.chargeforms-btn-secondary {
+	padding: 11px 18px !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+	border-radius: 8px !important;
+	background: #fff !important;
+	border: 1px solid #dadbdd !important;
+	color: #606266 !important;
+}
+
+/* Toggle 36×21 */
+.chargeforms-toggle-track {
+	width: 36px !important;
+	height: 21px !important;
+	border-radius: 999px !important;
+}
+.chargeforms-toggle-thumb {
+	top: 3px !important;
+	left: 3px !important;
+	width: 15px !important;
+	height: 15px !important;
+	border-radius: 50% !important;
+	transition: left 120ms ease;
+}
+.chargeforms-toggle-field input:checked + .chargeforms-toggle-track {
+	background: #6c4ef5 !important;
+}
+.chargeforms-toggle-field input:checked + .chargeforms-toggle-track .chargeforms-toggle-thumb {
+	left: 18px !important;
+}
+
+/* Multi-step progress */
+.chargeforms-progress-item.is-active .chargeforms-progress-dot,
+.chargeforms-progress-dot.is-active {
+	background: #6c4ef5 !important;
+	border-color: #6c4ef5 !important;
+}
+.chargeforms-progress-item.is-done .chargeforms-progress-dot,
+.chargeforms-progress-dot.is-done {
+	background: #6c4ef5 !important;
+}
+.chargeforms-progress-bar-fill {
+	background: #6c4ef5 !important;
+	border-radius: 999px;
+	transition: width 250ms ease;
+}
+.chargeforms-progress-label.is-active {
+	color: #6c4ef5 !important;
+	font-weight: 600;
+}
+
+/* Tabs */
+.chargeforms-tab-btn.is-active {
+	color: #6c4ef5 !important;
+	border-bottom-color: #6c4ef5 !important;
+}
+
+/* Validation errors */
+.chargeforms-field.has-error input,
+.chargeforms-field.has-error select,
+.chargeforms-field.has-error textarea,
+.chargeforms-field.is-invalid input,
+.chargeforms-field.is-invalid select,
+.chargeforms-field.is-invalid textarea {
+	border-color: #d93025 !important;
+	box-shadow: 0 0 0 4px rgba(217, 48, 37, 0.12) !important;
+}
+.chargeforms-field-error,
+.chargeforms-error-message {
+	color: #d93025 !important;
+	font-size: 12.5px !important;
+	margin-top: 7px !important;
+	font-weight: 500 !important;
+}
+.chargeforms-form-errors {
+	background: #fdeceb !important;
+	border: 1px solid #f7c9c5 !important;
+	border-radius: 10px !important;
+	padding: 15px 17px !important;
+	color: #a52318 !important;
+	font-size: 13px !important;
+	line-height: 1.7;
+	margin-bottom: 16px;
+}
+.chargeforms-error-summary {
+	background: #fdeceb !important;
+	border: 1px solid #f7c9c5 !important;
+	border-radius: 10px !important;
+	padding: 15px 17px !important;
+	color: #a52318 !important;
+}
+.chargeforms-error-summary-body p {
+	font-size: 13px !important;
+}
+
+/* Payment step */
+.chargeforms-payment-summary {
+	border: 1px solid #e3e5e9 !important;
+	border-radius: 10px !important;
+	padding: 18px !important;
+	background: #fafbfc !important;
+}
+.chargeforms-payment-total {
+	font-size: 18px !important;
+	font-weight: 700 !important;
+	color: #16181d;
+}
+.chargeforms-stripe-element,
+.chargeforms-payment-element,
+.chargeforms-stripe-mount {
+	border: 1px solid #dadbdd !important;
+	border-radius: 9px !important;
+	padding: 15px !important;
+	background: #fff !important;
+}
+.chargeforms-stripe-element.StripeElement--focus {
+	border-color: #6c4ef5 !important;
+	box-shadow: 0 0 0 4px #f2effe !important;
+}
+
+/* Submitting state */
+.chargeforms-form.is-submitting .chargeforms-submit,
+.chargeforms-submit.is-loading {
+	position: relative;
+	pointer-events: none;
+	overflow: hidden;
+}
+.chargeforms-submit.is-loading::after {
+	content: "";
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	border: 2px solid rgba(255, 255, 255, 0.35);
+	border-top-color: #fff;
+	border-radius: 50%;
+	animation: chargeforms-spin 0.6s linear infinite;
+	margin-left: 8px;
+	vertical-align: middle;
+}
+@keyframes chargeforms-spin {
+	to { transform: rotate(360deg); }
+}
+
+/* Confirmation / success */
+.chargeforms-success,
+.chargeforms-confirmation,
+.chargeforms-success-message {
+	background: #e6f4ea !important;
+	border: 1px solid #b7e1c1 !important;
+	border-radius: 9px !important;
+	padding: 13px 15px !important;
+	color: #1e7e34 !important;
+	font-size: 14px !important;
+	line-height: 1.5;
+}
+.chargeforms-success-title,
+.chargeforms-confirmation h3,
+.chargeforms-success-message h3 {
+	font-size: 15px !important;
+	font-weight: 700 !important;
+	color: #1e7e34 !important;
+	margin: 0 0 6px;
+}
+
+/* Styled theme card - 34px pad, 14px radius (matches Front-End.dc.html) */
+.chargeforms-styled-theme {
+	border: 1px solid #e3e5e9 !important;
+	border-radius: 14px !important;
+	padding: 34px !important;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 12px 32px -12px rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Radio / checkbox accent */
+.chargeforms-field input[type="radio"]:checked,
+.chargeforms-field input[type="checkbox"]:checked {
+	accent-color: #6c4ef5;
+}
+
+/* Page break / step divider */
+.chargeforms-page-break,
+.chargeforms-step-divider {
+	border-color: #e8e9eb !important;
+}
+
+/* File upload dropzone */
+.chargeforms-file-dropzone {
+	border: 1.5px dashed #dadbdd !important;
+	border-radius: 8px !important;
+	padding: 20px !important;
+	transition: border-color 120ms ease, background 120ms ease;
+}
+.chargeforms-file-dropzone:hover,
+.chargeforms-file-dropzone.is-dragover {
+	border-color: #6c4ef5 !important;
+	background: #f2effe !important;
+}

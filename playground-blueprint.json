@@ -1,0 +1,9 @@
+{
+	"landingPage": "/wp-admin/admin.php?page=chargeforms",
+	"steps": [
+		{
+			"step": "activatePlugin",
+			"pluginPath": "/wordpress/wp-content/plugins/chargeforms"
+		}
+	]
+}

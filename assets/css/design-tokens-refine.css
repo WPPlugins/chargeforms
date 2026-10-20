@@ -1,0 +1,616 @@
+/**
+ * Design handoff refinements — exact values from
+ * design_handoff_chargeforms/README.md control + type tables.
+ *
+ * Loaded AFTER admin.css (see admin/class-menu.php) so these win the
+ * cascade without rewriting the entire 160kb stylesheet. On the Builder
+ * screen this file is also re-enqueued after style-builder.css so the
+ * violet overrides below beat the compiled builder bundle.
+ *
+ * Authority: design_handoff_chargeforms/README.md (not the reference product source).
+ */
+
+/* --------------------------------------------------------------------------
+   Type — page title 23px / 700 / -0.01em (Screens.dc.html h1s; README token table is superseded by the live .dc.html per CLAUDE_CODE_PROMPT.md authority order)
+   -------------------------------------------------------------------------- */
+.chargeforms-wrap .chargeforms-page-head h1,
+.chargeforms-wrap .chargeforms-page-title-block h1,
+.chargeforms-wrap h1.wp-heading-inline,
+.chargeforms-wrap .chargeforms-entries-form-head h1,
+.chargeforms-wrap .chargeforms-entries-form-head h1.wp-heading-inline,
+.chargeforms-wrap .chargeforms-payments-topbar h1,
+.chargeforms-wrap .chargeforms-new-form-topbar h1,
+.chargeforms-wrap .chargeforms-reports-heading,
+.chargeforms-wrap .chargeforms-form-settings-head h1 {
+	font-size: 23px !important;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	line-height: 1.3;
+}
+
+/* Card / section titles: 15px / 700 */
+.chargeforms-wrap .chargeforms-card h2,
+.chargeforms-wrap .chargeforms-card-head h2,
+.chargeforms-wrap .chargeforms-tool-card-head h2,
+.chargeforms-wrap .chargeforms-reports-category-title {
+	font-size: 15px;
+	font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Page canvas + cards — was white cards on an off-white #fbfbfb canvas per
+   the original handoff; changed to a fully white canvas by explicit
+   request. The surrounding WP admin gutter (body/#wpbody-content, outside
+   this plugin's own markup) is overridden separately below so there's no
+   leftover gray margin around the white canvas either.
+   -------------------------------------------------------------------------- */
+.chargeforms-wrap {
+	background: #fff;
+}
+body:has(.chargeforms-wrap),
+#wpbody-content:has(.chargeforms-wrap) {
+	background: #fff;
+}
+
+.chargeforms-wrap .chargeforms-card,
+.chargeforms-wrap .chargeforms-list-card,
+.chargeforms-wrap .chargeforms-tool-card,
+.chargeforms-wrap .chargeforms-stat-tile,
+.chargeforms-wrap .chargeforms-entries-stat-card,
+.chargeforms-wrap .chargeforms-module-card {
+	border-radius: 8px !important;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+	background: #fff;
+	border: 1px solid #dadbdd !important;
+}
+
+/* Forms list card — admin.css set box-shadow:none; force handoff */
+.chargeforms-wrap .chargeforms-list-card {
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+
+.chargeforms-wrap .wp-list-table thead th,
+.chargeforms-wrap .chargeforms-list-card thead th,
+.chargeforms-wrap .chargeforms-forms-table thead th {
+	background: #ffffff !important;
+}
+
+/* Section labels — 11px / 700 uppercase */
+.chargeforms-wrap .chargeforms-section-label,
+.chargeforms-wrap .chargeforms-settings-nav-group-label,
+.chargeforms-wrap .chargeforms-form-section-label {
+	font-size: 11px !important;
+	font-weight: 700 !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.06em !important;
+	color: #909399 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Inputs — padding 9px 11px, radius 7px, 13px text
+   -------------------------------------------------------------------------- */
+.chargeforms-wrap input[type="text"],
+.chargeforms-wrap input[type="email"],
+.chargeforms-wrap input[type="password"],
+.chargeforms-wrap input[type="url"],
+.chargeforms-wrap input[type="number"],
+.chargeforms-wrap input[type="search"],
+.chargeforms-wrap input[type="date"],
+.chargeforms-wrap textarea,
+.chargeforms-wrap .chargeforms-form-input {
+	padding: 9px 11px !important;
+	border-radius: 7px !important;
+	font-size: 13px !important;
+	line-height: 1.4;
+}
+
+.chargeforms-wrap select,
+.chargeforms-wrap .chargeforms-form-select {
+	padding: 9px 34px 9px 11px !important;
+	border-radius: 7px !important;
+	font-size: 13px !important;
+	line-height: 1.4;
+}
+
+.chargeforms-wrap .chargeforms-filter-form select,
+.chargeforms-wrap .chargeforms-per-page-form select,
+.chargeforms-wrap .chargeforms-reports-filters select {
+	border-radius: 7px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons — padding 11px 20px, 13.5px / 600, radius 7–8px
+   -------------------------------------------------------------------------- */
+.chargeforms-wrap .button,
+.chargeforms-wrap .button-primary,
+.chargeforms-wrap .page-title-action,
+.chargeforms-wrap .button-secondary {
+	padding: 11px 20px !important;
+	font-size: 13.5px !important;
+	font-weight: 600;
+	border-radius: 7px !important;
+	line-height: 1.25 !important;
+	height: auto !important;
+	min-height: 0 !important;
+}
+
+.chargeforms-wrap .chargeforms-entries-form-actions .button,
+.chargeforms-wrap .chargeforms-entries-toolbar .button,
+.chargeforms-wrap .chargeforms-kebab-toggle,
+.chargeforms-wrap .chargeforms-icon-action {
+	padding-left: 10px !important;
+	padding-right: 10px !important;
+}
+
+.chargeforms-wrap .button-primary,
+.chargeforms-wrap .page-title-action {
+	background: #6c4ef5 !important;
+	border-color: #6c4ef5 !important;
+	color: #fff !important;
+}
+.chargeforms-wrap .button-primary:hover,
+.chargeforms-wrap .page-title-action:hover {
+	background: #5a3ee0 !important;
+	border-color: #5a3ee0 !important;
+	color: #fff !important;
+}
+
+/* --------------------------------------------------------------------------
+   Upgrade button — Screens.dc.html: outline, not solid gradient
+   white fill + #6c4ef5 border/text, hover #f2effe
+   -------------------------------------------------------------------------- */
+.chargeforms-wrap .chargeforms-upgrade-btn {
+	background: #fff !important;
+	border: 1px solid #6c4ef5 !important;
+	color: #6c4ef5 !important;
+	border-radius: 7px !important;
+	padding: 7px 13px !important;
+	font-size: 12.5px !important;
+	font-weight: 600 !important;
+	box-shadow: none !important;
+	text-decoration: none !important;
+	/* Flex items are blockified per spec, so the trailing space in
+	   ".chargeforms-upgrade-btn-label"'s text ("Upgrade to ") collapses as
+	   end-of-line whitespace and never reaches the "Pro" text node next to
+	   it — real bug found live at 1366px: renders as "Upgrade toPro" with
+	   no gap. A real gap (not dependent on text whitespace) fixes it at
+	   every width. */
+	gap: 4px !important;
+}
+.chargeforms-wrap .chargeforms-upgrade-btn:hover {
+	background: #f2effe !important;
+	color: #6c4ef5 !important;
+	opacity: 1 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Focus ring — border #6c4ef5 + 0 0 0 4px #f2effe
+
+   Real bug found live (user report): the search box's focus glow looked
+   jagged/broken instead of a clean rounded ring. Root cause — this rule
+   used to also match bare `input[type="search"]:focus`, which fires on
+   the <input> living INSIDE .chargeforms-search-box at the same time as
+   the wrapper's own `:focus-within` match just below. The input has no
+   border-radius of its own, so its sharp-cornered 4px glow rendered on
+   top of the wrapper's rounded one, poking past the rounded corners.
+   Every search input in this plugin is wrapped by .chargeforms-search-box
+   (or is the standalone .chargeforms-search-input, still listed below),
+   so the bare type selector was never needed and only ever double-applied.
+   -------------------------------------------------------------------------- */
+.chargeforms-wrap input[type="text"]:focus,
+.chargeforms-wrap input[type="email"]:focus,
+.chargeforms-wrap input[type="password"]:focus,
+.chargeforms-wrap input[type="url"]:focus,
+.chargeforms-wrap input[type="number"]:focus,
+.chargeforms-wrap input[type="date"]:focus,
+.chargeforms-wrap select:focus,
+.chargeforms-wrap textarea:focus,
+.chargeforms-wrap .chargeforms-form-input:focus,
+.chargeforms-wrap .chargeforms-form-select:focus,
+.chargeforms-wrap .chargeforms-search-box:focus-within,
+.chargeforms-wrap .chargeforms-search-input:focus {
+	border-color: #6c4ef5 !important;
+	box-shadow: 0 0 0 4px #f2effe !important;
+	outline: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Settings switch — 36×21 track, 15×15 knob, inset 3px
+   -------------------------------------------------------------------------- */
+.chargeforms-wrap .chargeforms-switch-track {
+	width: 36px !important;
+	height: 21px !important;
+	border-radius: 999px !important;
+}
+.chargeforms-wrap .chargeforms-switch-thumb {
+	top: 3px !important;
+	left: 3px !important;
+	width: 15px !important;
+	height: 15px !important;
+	border-radius: 50% !important;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+.chargeforms-wrap .chargeforms-switch input:checked + .chargeforms-switch-track .chargeforms-switch-thumb {
+	left: 18px !important;
+}
+.chargeforms-wrap .chargeforms-switch input:checked + .chargeforms-switch-track {
+	background: #6c4ef5 !important;
+}
+
+/* Forms Active/Inactive toggle — same 36×21 (status stays green) */
+.chargeforms-wrap .chargeforms-toggle-track {
+	width: 36px !important;
+	height: 21px !important;
+	border-radius: 999px !important;
+}
+.chargeforms-wrap .chargeforms-toggle-thumb {
+	top: 3px !important;
+	left: 3px !important;
+	width: 15px !important;
+	height: 15px !important;
+	border-radius: 50% !important;
+}
+.chargeforms-wrap .chargeforms-toggle.is-on .chargeforms-toggle-thumb {
+	left: 18px !important;
+}
+.chargeforms-wrap .chargeforms-switch-track,
+.chargeforms-wrap .chargeforms-switch-thumb,
+.chargeforms-wrap .chargeforms-toggle-track,
+.chargeforms-wrap .chargeforms-toggle-thumb {
+	transition-duration: 120ms !important;
+}
+
+/* --------------------------------------------------------------------------
+   Forms list toolbar + table (Screens.dc.html)
+   -------------------------------------------------------------------------- */
+.chargeforms-wrap .chargeforms-list-card .chargeforms-list-toolbar {
+	padding: 13px 16px !important;
+	gap: 9px !important;
+	border-bottom: 1px solid #dadbdd !important;
+}
+.chargeforms-wrap .chargeforms-search-box {
+	min-width: 220px;
+}
+.chargeforms-wrap .chargeforms-forms-table tbody tr:hover {
+	background: #f2effe !important;
+}
+.chargeforms-wrap .chargeforms-forms-table .row-actions a {
+	color: #6c4ef5 !important;
+}
+.chargeforms-wrap .chargeforms-forms-table .row-actions .chargeforms-row-action-danger {
+	color: #ff6154 !important;
+}
+.chargeforms-wrap .chargeforms-pagination-total {
+	font-size: 12.5px !important;
+	color: #909399 !important;
+}
+.chargeforms-wrap .chargeforms-shortcode-chip code {
+	font-family: ui-monospace, monospace !important;
+	font-size: 11px !important;
+	background: #f2f2f2 !important;
+	border: 1px solid #dadbdd !important;
+	border-radius: 4px !important;
+	padding: 2px 6px !important;
+	color: #606266 !important;
+}
+
+/* Popovers — 160ms */
+.chargeforms-wrap .chargeforms-status-dropdown-menu,
+.chargeforms-wrap .chargeforms-export-dropdown-menu,
+.chargeforms-wrap .chargeforms-columns-panel,
+.chargeforms-wrap .chargeforms-filter-panel,
+.chargeforms-wrap .chargeforms-form-switcher-menu,
+.chargeforms-wrap .chargeforms-kebab-panel {
+	transition: opacity 160ms ease-out, transform 160ms ease-out;
+}
+
+/* Labels / subtitles */
+.chargeforms-wrap .chargeforms-form-label,
+.chargeforms-wrap .chargeforms-modal-field label,
+.chargeforms-wrap .chargeforms-ed-field label {
+	font-size: 12.5px !important;
+	font-weight: 600;
+	color: #606266;
+}
+.chargeforms-wrap .chargeforms-page-subtitle,
+.chargeforms-wrap .chargeforms-page-head-sub,
+.chargeforms-wrap .chargeforms-entries-form-subtitle,
+.chargeforms-wrap .chargeforms-payments-subtitle,
+.chargeforms-wrap .chargeforms-license-subtitle {
+	font-size: 13px !important;
+	color: #606266;
+}
+
+/* Vue Forms list violet force */
+#chargeforms-vue-forms-list {
+	--el-color-primary: #6c4ef5 !important;
+	--fc-primary: #6c4ef5;
+}
+#chargeforms-vue-forms-list .fc-vue-forms__title,
+#chargeforms-vue-forms-list .fc-vue-forms__unread,
+#chargeforms-vue-forms-list .fc-vue-forms__entries-link:hover {
+	color: #6c4ef5 !important;
+}
+#chargeforms-vue-forms-list .el-button--primary {
+	--el-button-bg-color: #6c4ef5 !important;
+	--el-button-border-color: #6c4ef5 !important;
+	--el-button-hover-bg-color: #5a3ee0 !important;
+	--el-button-hover-border-color: #5a3ee0 !important;
+}
+#chargeforms-vue-forms-list .el-switch.is-checked .el-switch__core {
+	background-color: #6c4ef5 !important;
+	border-color: #6c4ef5 !important;
+}
+
+/* Form Settings > Email Notifications — quiet table hierarchy inspired by
+   Fluent Forms' notification manager, with clear action grouping and a
+   compact status control that remains readable on narrow admin panels. */
+.chargeforms-form-settings-shell .chargeforms-notif-table {
+		border-collapse: separate;
+		border-spacing: 0;
+		margin-top: 14px;
+}
+.chargeforms-form-settings-shell .chargeforms-notif-table th {
+		padding: 12px 14px !important;
+		border-bottom: 1px solid #dadbdd;
+		color: #909399;
+		font-size: 11px !important;
+		font-weight: 700;
+		letter-spacing: .06em;
+		text-transform: uppercase;
+}
+.chargeforms-form-settings-shell .chargeforms-notif-table td {
+		padding: 16px 14px !important;
+		border-bottom: 1px solid #eef0f3;
+		color: #303133;
+		font-size: 13px !important;
+}
+.chargeforms-form-settings-shell .chargeforms-notif-table tbody tr:last-child td {
+		border-bottom: 0;
+}
+.chargeforms-form-settings-shell .chargeforms-notif-table tbody tr:hover {
+		background: #faf9ff;
+}
+.chargeforms-form-settings-shell .chargeforms-notif-table td:nth-child(2) a {
+		font-weight: 600;
+		color: #6c4ef5;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+}
+.chargeforms-form-settings-shell .chargeforms-notif-table td:last-child {
+		white-space: nowrap;
+}
+.chargeforms-form-settings-shell .chargeforms-notif-table td:last-child .button {
+		min-height: 34px !important;
+		padding: 8px 14px !important;
+		font-size: 12.5px !important;
+		font-weight: 600;
+	}
+.chargeforms-form-settings-shell .chargeforms-notif-table .chargeforms-toggle-track {
+		width: 34px !important;
+		height: 20px !important;
+		border-radius: 999px !important;
+	}
+.chargeforms-form-settings-shell .chargeforms-notif-table .chargeforms-toggle-thumb {
+		top: 2px !important;
+		left: 2px !important;
+		width: 16px !important;
+		height: 16px !important;
+	}
+.chargeforms-form-settings-shell .chargeforms-notif-table .chargeforms-toggle.is-on .chargeforms-toggle-thumb {
+		left: 16px !important;
+}
+@media (max-width: 782px) {
+	.chargeforms-form-settings-shell .chargeforms-notif-table {
+		display: block;
+		overflow-x: auto;
+		white-space: nowrap;
+	}
+	.chargeforms-form-settings-shell .chargeforms-notif-table td:last-child {
+		white-space: normal;
+	}
+}
+
+/* ==========================================================================
+   Builder — violet overrides (compiled bundle still has blue literals)
+   ========================================================================== */
+.chargeforms-wrap .fc-canvas {
+	background-image:
+		linear-gradient(90deg, rgba(108, 78, 245, 0.05) 1px, transparent 1px),
+		linear-gradient(180deg, rgba(108, 78, 245, 0.05) 1px, transparent 1px),
+		var(--fc-surface, #fff) !important;
+	background-size: 28px 28px !important;
+}
+.chargeforms-wrap .fc-canvas-field.is-container {
+	background: rgba(108, 78, 245, 0.025) !important;
+}
+.chargeforms-wrap .fc-canvas-field.is-container.is-active {
+	background: rgba(108, 78, 245, 0.03) !important;
+}
+.chargeforms-wrap .fc-canvas-field-row.is-container:hover,
+.chargeforms-wrap .fc-canvas-field-row.is-container.is-active {
+	background: rgba(108, 78, 245, 0.02) !important;
+}
+.chargeforms-wrap .fc-insert-btn {
+	opacity: 0.55 !important;
+}
+.chargeforms-wrap .fc-canvas-slot:hover .fc-insert-btn,
+.chargeforms-wrap .fc-insert-btn:focus-visible,
+.chargeforms-wrap .fc-insert-btn.is-active {
+	opacity: 1 !important;
+}
+.chargeforms-wrap .fc-insert-btn:hover,
+.chargeforms-wrap .fc-insert-btn.is-active {
+	box-shadow: 0 2px 8px rgba(108, 78, 245, 0.35) !important;
+}
+.chargeforms-wrap .fc-topbar-actions .button-primary {
+	background: #6c4ef5 !important;
+	border-color: #6c4ef5 !important;
+	border-radius: 7px !important;
+	padding: 9px 16px !important;
+	font-size: 13px !important;
+	font-weight: 600;
+	line-height: 1.2 !important;
+	min-height: 0 !important;
+	height: auto !important;
+	box-shadow: none !important;
+}
+.chargeforms-wrap .fc-topbar-actions .button-primary:hover {
+	background: #5638d8 !important;
+	border-color: #5638d8 !important;
+	box-shadow: none !important;
+	transform: none !important;
+}
+
+/* Builder is a full-bleed app surface (ChargeForms Builder.dc.html): the
+   wrap/app-root margins that inset normal admin screens would turn the
+   60px topbar into a floating card. */
+.chargeforms-wrap.chargeforms-builder-wrap {
+	margin: 0 !important;
+	padding: 0 !important;
+	/* Real bug found live (user report, "form screen bg color not white"):
+	   this compound-class selector (0,2,0 specificity) was silently
+	   overriding the plain .chargeforms-wrap { background: #fff } rule
+	   above (0,1,0) on the Builder screen specifically — the one screen
+	   this whole "make it white" request keeps circling back to, because
+	   its wrap carries this extra .chargeforms-builder-wrap class no
+	   other screen has. */
+	background: #fff;
+}
+.chargeforms-wrap .chargeforms-app-root {
+	margin: 0 !important;
+}
+.chargeforms-wrap .fc-drag-ghost {
+	box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18), 0 0 0 3px rgba(108, 78, 245, 0.12) !important;
+}
+.chargeforms-wrap .fc-canvas-field.is-active {
+	background: #f7f5ff !important;
+	border: 2px solid #6c4ef5 !important;
+	border-radius: 7px !important;
+	box-shadow: 0 0 0 4px #efeafe !important;
+}
+.chargeforms-wrap .fc-canvas-field-selected-badge {
+	top: -11px !important;
+	left: 8px !important;
+	background: #6c4ef5 !important;
+	border-radius: 4px !important;
+}
+.chargeforms-wrap .fc-floating-toolbar {
+	background: #1e1f21 !important;
+	border-radius: 7px !important;
+	box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16), 0 16px 40px -8px rgba(15, 23, 42, 0.35) !important;
+	transform: translate(-50%, calc(-100% - 12px)) !important;
+	animation-duration: 160ms !important;
+}
+.chargeforms-wrap .fc-floating-toolbar.is-flipped {
+	transform: translate(-50%, 12px) !important;
+}
+.chargeforms-wrap .fc-floating-toolbar.is-multi {
+	background: #1e1f21 !important;
+}
+.chargeforms-wrap .fc-floating-toolbar button:hover:not(:disabled) {
+	background: #6c4ef5 !important;
+}
+.chargeforms-wrap .fc-preview-toggle-track {
+	width: 36px !important;
+	height: 21px !important;
+	border-radius: 999px !important;
+}
+.chargeforms-wrap .fc-preview-toggle-thumb {
+	top: 3px !important;
+	left: 3px !important;
+	width: 15px !important;
+	height: 15px !important;
+}
+.chargeforms-wrap .fc-preview-toggle input:checked + .fc-preview-toggle-track .fc-preview-toggle-thumb {
+	left: 18px !important;
+}
+.chargeforms-wrap .fc-preview-toggle input:checked + .fc-preview-toggle-track {
+	background: #6c4ef5 !important;
+}
+.chargeforms-wrap .fc-settings-row-inline input[type="checkbox"] {
+	width: 36px !important;
+	height: 20px !important;
+	min-width: 36px !important;
+	margin: 2px 0 0 !important;
+	border: 1px solid #b8bcc4 !important;
+	border-radius: 999px !important;
+	background: #eef0f3 !important;
+	box-shadow: inset 0 1px 2px rgba(15, 23, 42, .08) !important;
+	box-sizing: border-box !important;
+}
+.chargeforms-wrap .fc-settings-row-inline input[type="checkbox"]::before {
+	top: 1px !important;
+	left: 1px !important;
+	width: 16px !important;
+	height: 16px !important;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, .22) !important;
+}
+.chargeforms-wrap .fc-settings-row-inline input[type="checkbox"]:checked {
+	border-color: #6c4ef5 !important;
+	background: #6c4ef5 !important;
+}
+.chargeforms-wrap .fc-settings-row-inline input[type="checkbox"]:checked::before {
+	transform: translateX(16px) !important;
+}
+.chargeforms-wrap .fc-settings-row-inline input[type="checkbox"]:focus-visible {
+	outline: 2px solid #6c4ef5 !important;
+	outline-offset: 3px !important;
+}
+.chargeforms-wrap .fc-settings-row input[type="text"]:focus,
+.chargeforms-wrap .fc-settings-row input[type="number"]:focus,
+.chargeforms-wrap .fc-settings-row textarea:focus,
+.chargeforms-wrap .fc-settings-row select:focus,
+.chargeforms-wrap .fc-logic-condition select:focus,
+.chargeforms-wrap .fc-logic-condition input:focus,
+.chargeforms-wrap .fc-modal-field input:focus,
+.chargeforms-wrap .fc-quick-add-search:focus-within {
+	border-color: #6c4ef5 !important;
+	box-shadow: 0 0 0 4px #f2effe !important;
+	outline: none !important;
+}
+.chargeforms-wrap .fc-quick-add--floating {
+	width: 420px !important;
+	max-width: min(420px, calc(100vw - 24px)) !important;
+	animation-duration: 160ms !important;
+	animation-timing-function: ease-out !important;
+}
+.chargeforms-wrap .fc-quick-add {
+	border-radius: 14px !important;
+	box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 24px 48px -12px rgba(15, 23, 42, 0.20) !important;
+}
+.chargeforms-wrap .fc-context-menu {
+	width: 190px !important;
+	min-width: 190px !important;
+	border-radius: 10px !important;
+	box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 24px 48px -12px rgba(15, 23, 42, 0.20) !important;
+	animation-duration: 160ms !important;
+	animation-timing-function: ease-out !important;
+}
+.chargeforms-wrap .fc-context-menu button:hover:not(:disabled) {
+	background: #f2effe !important;
+	color: #5a3ee0 !important;
+}
+.chargeforms-wrap .fc-quick-add-item-icon svg,
+.chargeforms-wrap .fc-quick-add-item-icon .lucide,
+.chargeforms-wrap .fc-side-panel-body .fc-quick-add-item-icon svg {
+	width: 18px !important;
+	height: 18px !important;
+	overflow: visible;
+}
+.chargeforms-wrap .fc-quick-add-item-icon {
+	width: 18px !important;
+	height: 18px !important;
+}
+.chargeforms-wrap .fc-side-panel-tabs li.is-active button {
+	border-bottom-color: #6c4ef5 !important;
+	color: #6c4ef5 !important;
+}
+.chargeforms-wrap .fc-canvas-frame {
+	transition: max-width 260ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.chargeforms-wrap .fc-canvas-empty .button-primary,
+.chargeforms-wrap .fc-empty-canvas .button-primary {
+	background: #6c4ef5 !important;
+	border-color: #6c4ef5 !important;
+}

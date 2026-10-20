@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;width:772px;height:250px;overflow:hidden;font-family:'Poppins',Arial,sans-serif;}
+  .banner{
+    width:772px;height:250px;position:relative;
+    background:linear-gradient(135deg,#6c4ef5 0%,#5638d8 100%);
+    display:flex;align-items:center;padding:0 56px;box-sizing:border-box;
+    overflow:hidden;
+  }
+  .glow{position:absolute;width:420px;height:420px;border-radius:50%;
+    background:rgba(255,255,255,0.08);top:-160px;right:-120px;}
+  .glow2{position:absolute;width:300px;height:300px;border-radius:50%;
+    background:rgba(255,255,255,0.06);bottom:-180px;right:120px;}
+  .mark{
+    width:88px;height:88px;border-radius:22px;
+    background:rgba(255,255,255,0.16);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .mark svg{width:46px;height:46px;}
+  .text{margin-left:28px;position:relative;z-index:1;}
+  .word{color:#fff;font-size:44px;font-weight:700;letter-spacing:-0.5px;line-height:1;}
+  .tag{color:rgba(255,255,255,0.85);font-size:18px;font-weight:500;margin-top:10px;}
+</style></head>
+<body>
+  <div class="banner">
+    <div class="glow"></div>
+    <div class="glow2"></div>
+    <div class="mark">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <path d="M13.3 2L4.7 13.5h7l-1.4 8.5L19.3 10h-7l1-8z" fill="white"/>
+      </svg>
+    </div>
+    <div class="text">
+      <div class="word">ChargeForms</div>
+      <div class="tag">Free drag-and-drop form builder for WordPress</div>
+    </div>
+  </div>
+</body></html>

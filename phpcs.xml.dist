@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<ruleset name="ChargeForms">
+	<description>
+		WordPress Coding Standards for ChargeForms (roadmap issue #40:
+		"WordPress Coding Standards Are Not Automated"). Advisory in CI
+		(.github/workflows/phpcs.yml) — findings are reported, not blocking,
+		matching the roadmap's own guidance to introduce this as a CI
+		advisory before ever making it mandatory. Scoped to the plugin's own
+		PHP source; test fixture files intentionally define stub WP core
+		functions/classes/globals that WPCS's own conventions don't
+		anticipate, so they're excluded rather than fought.
+	</description>
+
+	<file>./chargeforms.php</file>
+	<file>./uninstall.php</file>
+	<file>./admin</file>
+	<file>./includes</file>
+	<file>./frontend</file>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<config name="minimum_supported_wp_version" value="6.0"/>
+	<config name="testVersion" value="7.4-"/>
+
+	<rule ref="WordPress">
+		<!-- File naming: this codebase uses class-name.php (WP core/plugin
+		     convention this project has followed since Milestone 1), not
+		     the newer class-Name-Here.php convention WPCS defaults to. -->
+		<exclude name="WordPress.Files.FileName"/>
+	</rule>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="chargeforms"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

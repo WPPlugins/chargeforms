@@ -1,0 +1,68 @@
+.chargeforms-address-street-wrap {
+	position: relative;
+}
+.chargeforms-address-suggestions {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	right: 0;
+	z-index: 20;
+	margin-top: 4px;
+	background: #fff;
+	border: 1px solid var(--fc-border, #dadbdd);
+	border-radius: 7px;
+	box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+	max-height: 240px;
+	overflow-y: auto;
+}
+.chargeforms-address-suggestion {
+	display: block;
+	width: 100%;
+	text-align: left;
+	padding: 9px 12px;
+	border: 0;
+	background: transparent;
+	font-size: 13.5px;
+	line-height: 1.4;
+	cursor: pointer;
+	color: var(--fc-text, #1e1f21);
+}
+.chargeforms-address-suggestion:hover,
+.chargeforms-address-suggestion:focus {
+	background: var(--fc-accent-soft, #e8f2ff);
+	outline: none;
+}
+.chargeforms-address-suggestion + .chargeforms-address-suggestion {
+	border-top: 1px solid var(--fc-border, #dadbdd);
+}
+
+.chargeforms-address-geolocate-btn {
+	align-self: flex-start;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 12px;
+	margin-bottom: 4px;
+	background: #fff;
+	border: 1px solid var(--fc-border, #dadbdd);
+	border-radius: 7px;
+	font-size: 13px;
+	cursor: pointer;
+	color: var(--fc-accent, #1a7efb);
+}
+.chargeforms-address-geolocate-btn:hover {
+	background: var(--fc-accent-soft, #e8f2ff);
+}
+
+.chargeforms-address-map {
+	margin-top: 8px;
+	border-radius: 8px;
+	overflow: hidden;
+	border: 1px solid var(--fc-border, #dadbdd);
+	height: 220px;
+}
+.chargeforms-address-map iframe {
+	width: 100%;
+	height: 100%;
+	border: 0;
+}

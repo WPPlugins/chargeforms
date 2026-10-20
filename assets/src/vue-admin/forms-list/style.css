@@ -1,0 +1,104 @@
+.fc-vue-forms__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-bottom: 16px;
+}
+
+/* Real responsive bug, found via an actual 1024px/mobile-width screenshot
+   (not assumed from the desktop layout): the table has no horizontal-
+   scroll container of its own, so once its columns' combined width
+   exceeds the viewport, everything past the visible edge — Status,
+   Updated, the whole row-actions column at 1024px, everything past
+   Shortcode at mobile widths — was silently clipped with no way to reach
+   it at all, not even a visible scrollbar. Wrapping the table in its own
+   overflow-x:auto container means it scrolls independently of the page,
+   the same pattern used for every other data table elsewhere in the
+   plugin's own admin.css (.chargeforms-table-scroll). */
+.fc-vue-forms__table-scroll {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.fc-vue-forms__title {
+	font-weight: 600;
+	color: var(--fc-primary, #6c4ef5);
+	text-decoration: none;
+}
+.fc-vue-forms__title:hover {
+	text-decoration: underline;
+}
+
+.fc-vue-forms__pagination {
+	margin-top: 16px;
+	display: flex;
+	justify-content: flex-end;
+}
+
+.fc-vue-forms__shortcode {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	border: 1px dashed transparent;
+	border-radius: 4px;
+	padding: 2px 6px;
+	background: none;
+	cursor: pointer;
+	font-size: 12px;
+}
+.fc-vue-forms__shortcode:hover {
+	border-color: var(--fc-border, #dadbdd);
+	background: var(--fc-bg, #fafbfd);
+}
+.fc-vue-forms__shortcode.is-copied code {
+	color: var(--fc-success, #00805c);
+}
+.fc-vue-forms__shortcode code {
+	background: none;
+	padding: 0;
+}
+
+.fc-vue-forms__empty {
+	padding: 32px 0;
+	text-align: center;
+	color: var(--fc-muted, #606266);
+}
+.fc-vue-forms__empty p {
+	margin: 0 0 12px;
+}
+
+.fc-vue-forms__dropdown-link {
+	display: block;
+	color: inherit;
+	text-decoration: none;
+}
+
+/* Entries column — matches the reference product's AllForms.vue "unread / total"
+   format exactly (their own info tooltip explains it the same way: "Unread
+   / Total Entries"). Previously showed only a bare total with no unread
+   signal at all. */
+.fc-vue-forms__col-info {
+	margin-left: 4px;
+	font-size: 13px;
+	color: var(--fc-muted-light, #909399);
+	vertical-align: middle;
+	cursor: help;
+}
+.fc-vue-forms__entries-link {
+	color: var(--fc-text, #1e1f21);
+	text-decoration: none;
+}
+.fc-vue-forms__entries-link:hover {
+	color: var(--fc-primary, #6c4ef5);
+	text-decoration: underline;
+}
+.fc-vue-forms__unread {
+	font-weight: 600;
+	color: var(--fc-primary, #6c4ef5);
+}
+.fc-vue-forms__payment-icon {
+	margin-left: 6px;
+	font-size: 14px;
+	color: var(--fc-success, #00805c);
+	vertical-align: middle;
+}
