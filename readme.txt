@@ -4,7 +4,7 @@ Tags: contact form, form builder, stripe, multi-step form, conditional logic
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.270.14
+Stable tag: 0.270.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -158,16 +158,22 @@ This plugin optionally connects to a number of third-party services, every one o
 
 == Screenshots ==
 
-1. Dashboard overview
-2. Drag-and-drop form builder
-3. Field customization panel
-4. Entries and submissions list
-5. Reports and analytics
-6. Payments setup
-7. Integrations
-8. A live public form
+1. Dashboard overview: submissions, forms and recent activity at a glance
+2. Drag-and-drop WordPress form builder with 30+ field types
+3. Field customization panel: labels, validation, conditional logic and layout
+4. Entries list: view, search, filter, export and manage every submission
+5. Reports and analytics: submission trends across your forms
+6. Stripe and PayPal payment form setup with no platform fee
+7. Integrations: webhooks, Mailchimp, Slack, Google Sheets, HubSpot and more
+8. A live public contact form on the front end
 
 == Changelog ==
+
+= 0.270.15 =
+* Added: a single, dismissible review request on ChargeForms' own screens, shown only to users who manage ChargeForms and only after the site has collected at least 5 real (non-trashed) submissions. Choices are "Leave a review", "Maybe later" (hides it for 14 days) and "No thanks", each saved per user.
+* Changed: screenshot captions rewritten to describe what each screen shows.
+* Changed: refreshed the WordPress.org banner.
+* Test: added tests for the review notice's visibility rules and its actions.
 
 = 0.270.14 =
 * Improved: redesigned the Email Delivery (SMTP) screen — provider tiles with clear selected state, a proper empty state, a status accent on the active connection, softer cards, and clearer form focus states.
