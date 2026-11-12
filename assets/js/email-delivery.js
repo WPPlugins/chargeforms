@@ -382,6 +382,8 @@
 		if ( ! def ) {
 			return (
 				'<div class="chargeforms-ed-card chargeforms-ed-empty">' +
+					'<span class="chargeforms-ed-empty-icon" aria-hidden="true"><span class="dashicons dashicons-email-alt"></span></span>' +
+					'<h3>' + esc( 'Send reliably with SMTP' ) + '</h3>' +
 					'<p>' + esc( 'No SMTP connection configured yet — your site is sending mail through the normal WordPress mail function.' ) + '</p>' +
 					'<button type="button" class="button button-primary" data-action="create">' + esc( '+ Add SMTP Connection' ) + '</button>' +
 				'</div>'
@@ -506,7 +508,7 @@
 		// carries the key; bindEvents() applies the exact same host/port/
 		// encryption preset logic a <select> change used to.
 		var providerCards = Object.keys( providers ).map( function ( key ) {
-			return '<button type="button" class="chargeforms-ed-provider-card' + ( key === d.provider ? ' is-active' : '' ) + '" data-provider="' + esc( key ) + '">' + esc( providers[ key ].label ) + '</button>';
+			return '<button type="button" class="chargeforms-ed-provider-card' + ( key === d.provider ? ' is-active' : '' ) + '" data-provider="' + esc( key ) + '" aria-pressed="' + ( key === d.provider ? 'true' : 'false' ) + '"><span class="chargeforms-ed-provider-mark" aria-hidden="true">' + esc( String( providers[ key ].label || key ).charAt( 0 ).toUpperCase() ) + '</span><span class="chargeforms-ed-provider-name">' + esc( providers[ key ].label ) + '</span></button>';
 		} ).join( '' );
 
 		var domainWarning = '';

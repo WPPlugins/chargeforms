@@ -1,18 +1,20 @@
-=== ChargeForms ===
+=== ChargeForms – Contact Form, Stripe Payment Form & Multi-Step Form Builder ===
 Contributors: uzairrehman
-Tags: form builder, contact form, payment form, multi-step form, conditional logic
+Tags: contact form, form builder, stripe, multi-step form, conditional logic
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.270.13
+Stable tag: 0.270.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A fast, free drag-and-drop form builder for WordPress with conditional logic, entry management, and email notifications built in.
+Free drag-and-drop form builder: contact forms, Stripe & PayPal payment forms, multi-step forms and conditional logic. No paid tier, no platform fee.
 
 == Description ==
 
-ChargeForms is a fast, free drag-and-drop form builder for WordPress — contact forms, surveys, multi-step forms, and payment forms, without page reloads or a bloated front-end bundle slowing your site down.
+ChargeForms is a free WordPress form builder for contact forms, Stripe and PayPal payment forms, multi-step forms, surveys and lead-capture forms. Build them by drag and drop, add conditional logic, collect payments, and manage every entry from your dashboard, without a bloated front-end bundle slowing your site down.
+
+**Why people choose ChargeForms:** conditional logic, multi-step forms, file uploads, Stripe and PayPal payments, SMTP email delivery and CSV import are all in the free plugin. There is no paid tier to unlock them and no platform fee on top of your payment processor's own rate.
 
 Every feature in this plugin — conditional logic, payments, SMTP email delivery, CSV import, every field type — is included free, with no paid license required and no feature locked behind a paywall. [ChargeForms.com](https://chargeforms.com) | [Documentation](https://chargeforms.com/docs)
 
@@ -51,11 +53,18 @@ Every feature in this plugin — conditional logic, payments, SMTP email deliver
 * reCAPTCHA, hCaptcha, Cloudflare Turnstile, or CleanTalk — your choice, off by default
 * Double opt-in for email confirmation
 
+= Migrate From Another Form Plugin =
+
+* The built-in Migrator (Tools screen) imports forms from Fluent Forms, Contact Form 7, WPForms and Ninja Forms, mapping their fields instead of making you rebuild each form by hand
+
+= Works With Your Stack =
+
+* Elementor widget for placing a form visually
+* Built-in MCP server so AI assistants you connect with a WordPress Application Password can list and manage forms
+
 = Planned for Future Releases =
 
-* Additional integrations beyond generic Webhook (CRM, marketing platforms)
 * Conversational (one-question-at-a-time) form mode
-* AI form generation
 
 == Installation ==
 
@@ -93,6 +102,26 @@ Yes. Every entry can be filtered, exported, and managed from the wp-admin entrie
 = Can I migrate from Contact Form 7, WPForms, or Ninja Forms? =
 
 Yes. The built-in Migrator (Tools screen) reads your existing forms directly from each plugin's own data and rebuilds them as ChargeForms forms.
+
+= Does ChargeForms take a fee on Stripe or PayPal payments? =
+
+No. ChargeForms adds no platform fee. You pay only your payment processor's own rate to Stripe or PayPal.
+
+= How do I add a contact form to WordPress with ChargeForms? =
+
+Go to ChargeForms in your admin sidebar, create a new form from a template or from scratch, then paste its `[chargeforms id="X"]` shortcode into any page or post. Elementor users can use the ChargeForms widget instead.
+
+= Can I send form emails through Gmail, SendGrid or Amazon SES? =
+
+Yes. Email Delivery under Global Settings connects Gmail, Microsoft 365, Amazon SES, SendGrid, Mailgun, Brevo, Postmark, Zoho or any custom SMTP server, with encrypted credentials, a test-email button and a delivery log.
+
+= Can I accept recurring subscription payments? =
+
+Yes. Stripe recurring subscriptions are supported, including monthly and yearly plans and free trials.
+
+= What happens to my forms if I deactivate ChargeForms? =
+
+Your forms and entries stay in your database when you deactivate the plugin. Deleting the plugin from the Plugins screen runs its uninstall cleanup and removes its data, so export your entries first if you want to keep them.
 
 = I want to report a bug, where do I report it? =
 
@@ -139,6 +168,12 @@ This plugin optionally connects to a number of third-party services, every one o
 8. A live public form
 
 == Changelog ==
+
+= 0.270.14 =
+* Improved: redesigned the Email Delivery (SMTP) screen — provider tiles with clear selected state, a proper empty state, a status accent on the active connection, softer cards, and clearer form focus states.
+* Changed: rewrote the plugin listing for search — clearer title and short description, tags focused on contact form, form builder, Stripe, multi-step form and conditional logic, plus new FAQs on payment fees, adding a contact form, SMTP providers, subscriptions and data on deactivation.
+* Fixed: removed an outdated "planned" item that duplicated integrations already shipped.
+* Test: updated the PHP and Node test suites to match the all-features-free model (SMTP connection cap and Pro gating removed, Formula and former teaser fields now render, server-side field types counted).
 
 = 0.270.13 =
 * Fixed: removed `chargeforms` from the Contributors header — not a registered WordPress.org username, so it was silently dropped on import. Only `uzairrehman` remains.

@@ -447,3 +447,188 @@
 		gap: 14px;
 	}
 }
+/* ------------------------------------------------------------------ *
+ * Email Delivery (SMTP) refinement: provider tiles with an initial
+ * mark, a centred empty state, a summary card with a status accent, and
+ * calmer form sections. Scoped to the settings content so it layers over
+ * the base .chargeforms-ed-* rules in admin.css.
+ * ------------------------------------------------------------------ */
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-card {
+	border: 1px solid #e6e8ee !important;
+	border-radius: 12px !important;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 14px rgba(16, 24, 40, 0.04) !important;
+	padding: 24px !important;
+}
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-card h3 {
+	font-size: 16px;
+	font-weight: 600;
+	color: #1e1f21;
+}
+
+/* Empty state */
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-empty {
+	text-align: center;
+	padding: 44px 24px !important;
+	background: linear-gradient(180deg, #faf9ff 0%, #fff 70%) !important;
+}
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-empty-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 16px;
+	background: #efeaff;
+	color: #6c4ef5;
+	margin-bottom: 14px;
+}
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-empty-icon .dashicons {
+	width: 28px;
+	height: 28px;
+	font-size: 28px;
+}
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-empty h3 {
+	margin: 0 0 6px;
+	font-size: 18px;
+}
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-empty p {
+	max-width: 440px;
+	margin: 0 auto 18px;
+	color: #6b7280;
+	line-height: 1.55;
+}
+
+/* Provider tiles */
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-provider-grid {
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important;
+	gap: 10px !important;
+	max-width: 720px !important;
+}
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-provider-card {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	text-align: left;
+	padding: 10px 12px !important;
+	border: 1.5px solid #e6e8ee !important;
+	border-radius: 10px !important;
+	background: #fff !important;
+	font-size: 13px !important;
+	font-weight: 600;
+	color: #1e1f21 !important;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-provider-card:hover {
+	border-color: #b39dfa !important;
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(108, 78, 245, 0.12);
+}
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-provider-card:focus-visible {
+	outline: 2px solid #6c4ef5;
+	outline-offset: 2px;
+}
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-provider-card.is-active {
+	border-color: #6c4ef5 !important;
+	background: #f7f5ff !important;
+	color: #4a2fd0 !important;
+	box-shadow: 0 0 0 3px rgba(108, 78, 245, 0.14);
+}
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-provider-mark {
+	flex: 0 0 28px;
+	width: 28px;
+	height: 28px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 8px;
+	background: #f1f2f6;
+	color: #55596a;
+	font-size: 13px;
+	font-weight: 700;
+}
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-provider-card.is-active .chargeforms-ed-provider-mark {
+	background: #6c4ef5;
+	color: #fff;
+}
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-provider-name {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Summary card: accent stripe on the left */
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-summary {
+	border-left: 4px solid #6c4ef5 !important;
+}
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-summary-label {
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #6b7280;
+}
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-summary-name {
+	font-size: 20px;
+	font-weight: 600;
+	color: #1e1f21;
+	margin: 4px 0 2px;
+}
+
+/* Badges as soft pills with a status dot */
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	border-radius: 999px;
+	padding: 3px 10px;
+	font-size: 12px;
+	font-weight: 600;
+}
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-badge::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+/* Form: roomier fields, clearer focus, separated action row */
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-field label {
+	font-weight: 600;
+	color: #2b2d33;
+}
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-field input[type="text"],
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-field input[type="email"],
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-field input[type="password"],
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-field input[type="number"],
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-field select {
+	border-radius: 8px !important;
+	border-color: #d9dce5 !important;
+	min-height: 38px;
+}
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-field input:focus,
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-field select:focus {
+	border-color: #6c4ef5 !important;
+	box-shadow: 0 0 0 3px rgba(108, 78, 245, 0.16) !important;
+	outline: none;
+}
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-form-actions {
+	padding-top: 16px;
+	margin-top: 8px;
+	border-top: 1px solid #eef0f4;
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-test-result {
+	border-radius: 10px !important;
+}
+
+@media (max-width: 782px) {
+	.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-card {
+		padding: 16px !important;
+	}
+	.chargeforms-wrap .chargeforms-settings-content .chargeforms-ed-provider-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+}
