@@ -442,26 +442,26 @@ import { initSaveResume } from './save-resume.js';
 	function computeCommerce( form ) {
 		var subtotal = 0;
 
-		Array.prototype.forEach.call( form.querySelectorAll( '[data-fc-commerce-amount]' ), function ( el ) {
+		Array.prototype.forEach.call( form.querySelectorAll( '[data-fc-commerce-amount]' ), function ( el ) { if ( el.closest( '[data-fc-hidden]' ) ) { return; }
 			subtotal += parseFloat( el.getAttribute( 'data-fc-commerce-amount' ) ) || 0;
 		} );
 
-		Array.prototype.forEach.call( form.querySelectorAll( '[data-fc-commerce-qty]' ), function ( el ) {
+		Array.prototype.forEach.call( form.querySelectorAll( '[data-fc-commerce-qty]' ), function ( el ) { if ( el.closest( '[data-fc-hidden]' ) ) { return; }
 			var qty = parseFloat( el.value ) || 0;
 			var unit = parseFloat( el.getAttribute( 'data-fc-unit-price' ) ) || 0;
 			subtotal += qty * unit;
 		} );
 
 		var shippingEl = form.querySelector( '[data-fc-commerce-shipping]:checked' );
-		var shipping = shippingEl ? ( parseFloat( shippingEl.getAttribute( 'data-fc-cost' ) ) || 0 ) : 0;
+		var shipping = shippingEl && ! shippingEl.closest( '[data-fc-hidden]' ) ? ( parseFloat( shippingEl.getAttribute( 'data-fc-cost' ) ) || 0 ) : 0;
 
 		var taxTotal = 0;
-		Array.prototype.forEach.call( form.querySelectorAll( '[data-fc-tax-rate]' ), function ( el ) {
+		Array.prototype.forEach.call( form.querySelectorAll( '[data-fc-tax-rate]' ), function ( el ) { if ( el.closest( '[data-fc-hidden]' ) ) { return; }
 			taxTotal += subtotal * ( ( parseFloat( el.getAttribute( 'data-fc-tax-rate' ) ) || 0 ) / 100 );
 		} );
 
 		var discountTotal = 0;
-		Array.prototype.forEach.call( form.querySelectorAll( '[data-fc-discount]' ), function ( el ) {
+		Array.prototype.forEach.call( form.querySelectorAll( '[data-fc-discount]' ), function ( el ) { if ( el.closest( '[data-fc-hidden]' ) ) { return; }
 			var val = parseFloat( el.getAttribute( 'data-fc-discount-value' ) ) || 0;
 			discountTotal += 'percent' === el.getAttribute( 'data-fc-discount-type' ) ? subtotal * ( val / 100 ) : val;
 		} );

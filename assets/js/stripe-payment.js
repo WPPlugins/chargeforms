@@ -20,13 +20,33 @@
 ( function () {
 	'use strict';
 
+	/** True when conditional logic has hidden the element or anything around it. */
+	function isHidden( el ) {
+		return !! el.closest( '[data-fc-hidden]' );
+	}
+
+	/** True when conditional logic leaves nothing to pay for, so the form submits like a plain form. */
+	function paymentSkipped( form, mount ) {
+		if ( isHidden( mount ) ) {
+			return true;
+		}
+		var priced = Array.prototype.slice.call( form.querySelectorAll( '[data-fc-payment-amount], [data-fc-custom-amount], [data-fc-commerce-amount], [data-fc-commerce-qty], [data-fc-commerce-shipping]' ) );
+		return priced.length > 0 && priced.every( isHidden );
+	}
+
 	function computeTotal( form ) {
 		var total = 0;
 
 		Array.prototype.forEach.call( form.querySelectorAll( '[data-fc-payment-amount]' ), function ( el ) {
+			if ( isHidden( el ) ) {
+				return;
+			}
 			total += parseFloat( el.getAttribute( 'data-fc-payment-amount' ) ) || 0;
 		} );
 		Array.prototype.forEach.call( form.querySelectorAll( '[data-fc-custom-amount]' ), function ( el ) {
+			if ( isHidden( el ) ) {
+				return;
+			}
 			total += parseFloat( el.value ) || 0;
 		} );
 
@@ -53,6 +73,14 @@
 	 */
 	function collectSubmittedValues( form ) {
 		var values = {};
+		// Every visible value: the server needs the ones conditional logic reads.
+		Array.prototype.forEach.call( form.querySelectorAll( '[name^="chargeforms_data["]' ), function ( el ) {
+			var match = el.name.match( /chargeforms_data\[(.+?)\]/ );
+			if ( ! match || el.disabled || 'file' === el.type || ( ( 'radio' === el.type || 'checkbox' === el.type ) && ! el.checked ) ) {
+				return;
+			}
+			values[ match[ 1 ] ] = el.value;
+		} );
 		function collect( selector, readValue ) {
 			Array.prototype.forEach.call( form.querySelectorAll( selector ), function ( el ) {
 				var match = el.name.match( /chargeforms_data\[(.+?)\]/ );
@@ -102,8 +130,14 @@
 			el.addEventListener( 'input', function () { updateSummary( form ); } );
 		} );
 		updateSummary( form );
+		// Deferred so conditional logic has already applied the new visibility.
+		form.addEventListener( 'change', function () { setTimeout( function () { updateSummary( form ); }, 0 ); } );
 
 		form.addEventListener( 'submit', function ( e ) {
+			if ( paymentSkipped( form, mount ) ) {
+				return;
+			}
+
 			if ( form.dataset.fcPaymentConfirmed === '1' ) {
 				return; // Already confirmed on a previous attempt — let the real POST through.
 			}

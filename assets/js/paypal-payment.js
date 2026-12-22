@@ -12,13 +12,33 @@
 ( function () {
 	'use strict';
 
+	/** True when conditional logic has hidden the element or anything around it. */
+	function isHidden( el ) {
+		return !! el.closest( '[data-fc-hidden]' );
+	}
+
+	/** True when conditional logic leaves nothing to pay for, so the form submits like a plain form. */
+	function paymentSkipped( form, mount ) {
+		if ( isHidden( mount ) ) {
+			return true;
+		}
+		var priced = Array.prototype.slice.call( form.querySelectorAll( '[data-fc-payment-amount], [data-fc-custom-amount], [data-fc-commerce-amount], [data-fc-commerce-qty], [data-fc-commerce-shipping]' ) );
+		return priced.length > 0 && priced.every( isHidden );
+	}
+
 	function computeTotal( form ) {
 		var total = 0;
 
 		Array.prototype.forEach.call( form.querySelectorAll( '[data-fc-payment-amount]' ), function ( el ) {
+			if ( isHidden( el ) ) {
+				return;
+			}
 			total += parseFloat( el.getAttribute( 'data-fc-payment-amount' ) ) || 0;
 		} );
 		Array.prototype.forEach.call( form.querySelectorAll( '[data-fc-custom-amount]' ), function ( el ) {
+			if ( isHidden( el ) ) {
+				return;
+			}
 			total += parseFloat( el.value ) || 0;
 		} );
 
@@ -35,6 +55,14 @@
 	/** Same shape as stripe-payment.js's collectSubmittedValues() — the server-side commerce calculator (Commerce_Calculator::calculate_total()) needs quantity/shipping selections, not just custom_amount fields, to recompute the same total this form is displaying. */
 	function collectSubmittedValues( form ) {
 		var values = {};
+		// Every visible value: the server needs the ones conditional logic reads.
+		Array.prototype.forEach.call( form.querySelectorAll( '[name^="chargeforms_data["]' ), function ( el ) {
+			var match = el.name.match( /chargeforms_data\[(.+?)\]/ );
+			if ( ! match || el.disabled || 'file' === el.type || ( ( 'radio' === el.type || 'checkbox' === el.type ) && ! el.checked ) ) {
+				return;
+			}
+			values[ match[ 1 ] ] = el.value;
+		} );
 		function collect( selector, readValue ) {
 			Array.prototype.forEach.call( form.querySelectorAll( selector ), function ( el ) {
 				var match = el.name.match( /chargeforms_data\[(.+?)\]/ );
@@ -80,10 +108,17 @@
 		// plain form submit can't trigger that), same reasoning Stripe's flow
 		// has for intercepting submit instead of using a second button: one
 		// obvious next action, not two competing buttons doing different things.
-		if ( submitBtn ) {
-			submitBtn.disabled = true;
-			submitBtn.style.display = 'none';
+		function syncSubmitButton() {
+			if ( submitBtn ) {
+				var skipped = paymentSkipped( form, mount );
+				submitBtn.disabled = ! skipped;
+				submitBtn.style.display = skipped ? '' : 'none';
+			}
+			updateSummary( form );
 		}
+		// Deferred so conditional logic has already applied the new visibility.
+		setTimeout( syncSubmitButton, 0 );
+		form.addEventListener( 'change', function () { setTimeout( syncSubmitButton, 0 ); } );
 
 		paypal.Buttons( {
 			createOrder: function () {

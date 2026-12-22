@@ -27,8 +27,75 @@ class Commerce_Calculator {
 	 * actually costs.
 	 */
 	public static function calculate_total( array $form, array $submitted_values ) {
-		$summary = self::calculate_commerce_summary( $form['fields'] ?? [], $submitted_values );
+		$fields  = self::visible_fields( $form['fields'] ?? [], $submitted_values );
+		$summary = self::calculate_commerce_summary( $fields, $submitted_values );
 		return round( $summary['total'], 2 );
+	}
+
+	/**
+	 * Whether conditional logic means this submission has nothing to pay: the
+	 * Payment Method field is hidden, or every priced field that could have
+	 * added up to something is hidden. A form without any logic never
+	 * qualifies, so its payment requirement cannot be skipped.
+	 */
+	public static function payment_skipped_by_logic( array $form, array $submitted_values ) {
+		$fields  = $form['fields'] ?? [];
+		$visible = self::visible_fields( $fields, $submitted_values );
+		if ( $visible === $fields ) {
+			return false;
+		}
+		if ( self::find_payment_method_field( $fields ) && ! self::find_payment_method_field( $visible ) ) {
+			return true;
+		}
+		return self::calculate_total( $form, $submitted_values ) <= 0;
+	}
+
+	/** The field tree without the fields conditional logic hides for these values. */
+	private static function visible_fields( array $fields, array $submitted_values ) {
+		$all   = self::flatten_all( $fields );
+		$rules = [];
+		foreach ( $all as $field ) {
+			if ( ! empty( $field['logicRule'] ) ) {
+				$rules[] = $field['logicRule'];
+			}
+		}
+		if ( empty( $rules ) ) {
+			return $fields;
+		}
+
+		$post_id = isset( $_SERVER['HTTP_REFERER'] ) ? url_to_postid( esc_url_raw( wp_unslash( $_SERVER['HTTP_REFERER'] ) ) ) : 0;
+		$result  = Logic\Evaluator::evaluate_rules( $rules, $all, [
+			'field_values' => $submitted_values,
+			'extra'        => Logic\Context_Builder::build_extra( $rules, $post_id ),
+		] );
+
+		return self::prune_hidden( $fields, $result['field_state'] );
+	}
+
+	/** Every field in the tree, containers included — a rule can target or sit on any of them. */
+	private static function flatten_all( array $fields ) {
+		$flat = [];
+		foreach ( $fields as $field ) {
+			$flat[] = $field;
+			if ( ! empty( $field['children'] ) && is_array( $field['children'] ) && 'repeat_container' !== ( $field['type'] ?? '' ) ) {
+				$flat = array_merge( $flat, self::flatten_all( $field['children'] ) );
+			}
+		}
+		return $flat;
+	}
+
+	private static function prune_hidden( array $fields, array $state ) {
+		$kept = [];
+		foreach ( $fields as $field ) {
+			if ( ! ( $state[ $field['id'] ?? '' ]['visible'] ?? true ) ) {
+				continue;
+			}
+			if ( ! empty( $field['children'] ) && is_array( $field['children'] ) && 'repeat_container' !== ( $field['type'] ?? '' ) ) {
+				$field['children'] = self::prune_hidden( $field['children'], $state );
+			}
+			$kept[] = $field;
+		}
+		return $kept;
 	}
 
 	public static function calculate_commerce_summary( array $fields, array $submitted_values ) {

@@ -2,13 +2,13 @@
 Contributors: uzairrehman
 Tags: contact form, form builder, stripe, multi-step form, conditional logic
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.270.15
+Stable tag: 0.270.16
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Free drag-and-drop form builder: contact forms, Stripe & PayPal payment forms, multi-step forms and conditional logic. No paid tier, no platform fee.
+Drag-and-drop contact form and payment form builder. Stripe, PayPal, multi-step forms and conditional logic are free, with no platform fee.
 
 == Description ==
 
@@ -16,20 +16,32 @@ ChargeForms is a free WordPress form builder for contact forms, Stripe and PayPa
 
 **Why people choose ChargeForms:** conditional logic, multi-step forms, file uploads, Stripe and PayPal payments, SMTP email delivery and CSV import are all in the free plugin. There is no paid tier to unlock them and no platform fee on top of your payment processor's own rate.
 
-Every feature in this plugin — conditional logic, payments, SMTP email delivery, CSV import, every field type — is included free, with no paid license required and no feature locked behind a paywall. [ChargeForms.com](https://chargeforms.com) | [Documentation](https://chargeforms.com/docs)
+[ChargeForms.com](https://chargeforms.com) | [Documentation](https://chargeforms.com/docs)
+
+= Forms You Can Build =
+
+Start from a blank form or one of the bundled templates:
+
+* **Contact forms** — simple contact, contact with subject, quote request, consultation request
+* **Payment forms** — donations, event tickets, course enrollment, membership signup
+* **Registration and booking requests** — event registration, RSVP, appointment request, table reservation
+* **Applications and intake** — job, volunteer, rental and scholarship applications, patient and client intake
+* **Surveys and signups** — customer satisfaction survey, newsletter signup
 
 = Drag-and-Drop Form Builder =
 
 * 30+ field types out of the box — text, address, ratings, file upload, payment fields, and more
 * Conditional logic with nested AND/OR/NOT groups — show or hide fields based on other answers
 * Multi-step forms with a progress bar and per-step validation
+* Conversational (one-question-at-a-time) form mode
 * All bundled form templates, Save & Resume, and CSV entry import
 * Lightweight front-end rendering — visitors never load an admin-sized JS bundle
 
-= Accept Payments =
+= Stripe and PayPal Payment Forms =
 
 * Stripe and PayPal, including Stripe recurring subscriptions (monthly/yearly plans, free trials, cancellation)
 * Payment Item, Custom Amount, Payment Method, and Payment Summary fields
+* Conditional payments — charge for one option and let another submit as a plain contact form
 * No platform fee on top of your payment processor's own rate
 
 = Entry Management =
@@ -37,7 +49,7 @@ Every feature in this plugin — conditional logic, payments, SMTP email deliver
 * A full entries dashboard in wp-admin — view, edit, filter, export, and manage every submission
 * Email notifications on every submission, with delivery logging and automatic retry
 
-= Email Delivery (Native SMTP) =
+= SMTP Email Delivery =
 
 * Connect Gmail, Microsoft 365, Amazon SES, SendGrid, Mailgun, Brevo, Postmark, Zoho, or any custom SMTP server
 * Encrypted credentials, multiple SMTP connections, real test-email sending, and a full delivery log
@@ -53,18 +65,14 @@ Every feature in this plugin — conditional logic, payments, SMTP email deliver
 * reCAPTCHA, hCaptcha, Cloudflare Turnstile, or CleanTalk — your choice, off by default
 * Double opt-in for email confirmation
 
-= Migrate From Another Form Plugin =
+= Migrate From Contact Form 7, WPForms, Ninja Forms or Fluent Forms =
 
-* The built-in Migrator (Tools screen) imports forms from Fluent Forms, Contact Form 7, WPForms and Ninja Forms, mapping their fields instead of making you rebuild each form by hand
+* The built-in Migrator (Tools screen) imports your existing forms, mapping their fields instead of making you rebuild each form by hand
 
 = Works With Your Stack =
 
 * Elementor widget for placing a form visually
 * Built-in MCP server so AI assistants you connect with a WordPress Application Password can list and manage forms
-
-= Planned for Future Releases =
-
-* Conversational (one-question-at-a-time) form mode
 
 == Installation ==
 
@@ -90,6 +98,10 @@ No. The front end only loads the JS/CSS a given form actually uses, not an admin
 = Can I use conditional logic when building a form? =
 
 Yes. Show or hide any field based on other answers, with nested AND/OR/NOT groups for more complex rules.
+
+= Can I make payment optional, depending on what the visitor selects? =
+
+Yes. Add conditional logic to the Payment Method and Payment Item fields so they only show for the paid option. When they are hidden, the form submits like a normal contact form and nothing is charged.
 
 = Can I build multi-step forms? =
 
@@ -158,16 +170,28 @@ This plugin optionally connects to a number of third-party services, every one o
 
 == Screenshots ==
 
-1. Dashboard overview: submissions, forms and recent activity at a glance
-2. Drag-and-drop WordPress form builder with 30+ field types
-3. Field customization panel: labels, validation, conditional logic and layout
-4. Entries list: view, search, filter, export and manage every submission
-5. Reports and analytics: submission trends across your forms
-6. Stripe and PayPal payment form setup with no platform fee
-7. Integrations: webhooks, Mailchimp, Slack, Google Sheets, HubSpot and more
-8. A live public contact form on the front end
+1. Drag-and-drop WordPress form builder with a payment field on the canvas
+2. Conditional logic: show the card field and price only for the paid option
+3. Stripe payment form on the front end, with the price and card field
+4. Multi-step form with a progress bar
+5. Form templates for contact, registration, donation, booking and more
+6. Payments: every Stripe and PayPal transaction in one list
+7. Stripe and PayPal setup, with no platform fee
+8. Entries: search, filter and manage every form submission
+9. A single form entry with private notes and submission details
+10. Reports: submissions, form views, conversion rate and revenue
+11. SMTP email delivery with a built-in email log
+12. Integrations: webhooks, Slack, Discord, Telegram, Notion, Mailchimp, HubSpot and more
+13. Migrator for Contact Form 7, WPForms, Ninja Forms and Fluent Forms
+14. Dashboard overview of submissions, conversion rate and recent activity
 
 == Changelog ==
+
+= 0.270.16 =
+* Fixed: conditional logic can now show or hide a Payment Item, including when the rule is set on another field.
+* Fixed: when conditional logic hides the payment, the form now submits without asking for a card, and hidden prices are not charged.
+* Added: conditional logic settings on Payment Item and Payment Summary fields.
+* Changed: tested with WordPress 7.2, and a clearer plugin description.
 
 = 0.270.15 =
 * Added: a single, dismissible review request on ChargeForms' own screens, shown only to users who manage ChargeForms and only after the site has collected at least 5 real (non-trashed) submissions. Choices are "Leave a review", "Maybe later" (hides it for 14 days) and "No thanks", each saved per user.

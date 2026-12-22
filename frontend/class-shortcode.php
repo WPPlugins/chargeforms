@@ -31,6 +31,9 @@ class Shortcode {
 	/** Set at the top of render_form_html() so render_field() can scope the Stripe config to the form actually being rendered — see render_field()'s 'payment_method' case. */
 	private $current_form_id = 0;
 
+	/** Field ids that any rule shows or hides, for the form being rendered. */
+	private $logic_targets = [];
+
 	/** Reset at the top of render_form_html() — backs the "Enable Auto Tab-Index" Miscellaneous setting. */
 	private $tabindex_counter = 0;
 
@@ -357,6 +360,8 @@ class Shortcode {
 		// (off by default still means a normal, styled form).
 		wp_enqueue_style( 'chargeforms-frontend' );
 		$this->current_form_id = (int) $form['id'];
+		$this->logic_targets   = [];
+		$this->collect_logic_targets( $form['fields'] ?? [] );
 		$this->tabindex_counter = 0;
 
 		$pages      = $this->split_into_pages( $form['fields'] );
@@ -1032,10 +1037,11 @@ class Shortcode {
 
 		if ( 'payment_item' === $field['type'] ) {
 			printf(
-				'<div class="chargeforms-payment-item" data-fc-payment-amount="%s">
+				'<div class="chargeforms-payment-item" data-fc-payment-amount="%s"%s>
 					<span>%s</span><strong>%s</strong>
 				</div>',
 				esc_attr( (float) ( $field['amount'] ?? 0 ) ),
+				wp_kses( $this->conditional_attrs( $field ), [] ),
 				esc_html( $field['label'] ),
 				esc_html( $this->format_money( (float) ( $field['amount'] ?? 0 ) ) )
 			);
@@ -1044,7 +1050,8 @@ class Shortcode {
 
 		if ( 'payment_summary' === $field['type'] ) {
 			printf(
-				'<div class="chargeforms-payment-summary" data-fc-payment-total>%s <span>%s</span></div>',
+				'<div class="chargeforms-payment-summary" data-fc-payment-total%s>%s <span>%s</span></div>',
+				wp_kses( $this->conditional_attrs( $field ), [] ),
 				esc_html__( 'Total:', 'chargeforms' ),
 				esc_html( $this->format_money( 0 ) )
 			);
@@ -1063,8 +1070,9 @@ class Shortcode {
 		// above already established.
 		if ( 'product' === $field['type'] || 'price' === $field['type'] ) {
 			printf(
-				'<div class="chargeforms-commerce-line" data-fc-commerce-amount="%s"><span>%s</span><strong>%s</strong></div>',
+				'<div class="chargeforms-commerce-line" data-fc-commerce-amount="%s"%s><span>%s</span><strong>%s</strong></div>',
 				esc_attr( (float) ( $field['price'] ?? 0 ) ),
+				wp_kses( $this->conditional_attrs( $field ), [] ),
 				esc_html( $field['label'] ),
 				esc_html( $this->format_money( (float) ( $field['price'] ?? 0 ) ) )
 			);
@@ -1324,8 +1332,10 @@ class Shortcode {
 	 * flash visible/hidden before JS evaluates the rule) and serializing.
 	 */
 	private function conditional_attrs( array $field ) {
-		$rule = $field['logicRule'] ?? null;
-		if ( empty( $rule['enabled'] ) || empty( $rule['trigger']['children'] ) ) {
+		$rule     = $field['logicRule'] ?? null;
+		$has_rule = ! empty( $rule['enabled'] ) && ! empty( $rule['trigger']['children'] );
+		$id       = (string) ( $field['id'] ?? '' );
+		if ( ! $has_rule && ! isset( $this->logic_targets[ $id ] ) ) {
 			return '';
 		}
 
@@ -1333,24 +1343,32 @@ class Shortcode {
 		// 'show' (revealed once the condition passes) and not also 'hide'
 		// (if both somehow target the same field, default to visible —
 		// never falsely hide real content over an ambiguous rule).
-		$shows_this_field = false;
-		$hides_this_field = false;
-		foreach ( $rule['actions'] ?? [] as $action ) {
-			if ( ( $action['target'] ?? null ) !== $field['id'] ) {
-				continue;
-			}
-			if ( 'show' === $action['type'] ) {
-				$shows_this_field = true;
-			}
-			if ( 'hide' === $action['type'] ) {
-				$hides_this_field = true;
-			}
-		}
-		$initially_hidden = $shows_this_field && ! $hides_this_field;
+		// The action can live on another field's rule (e.g. the Payment Method
+		// field's rule showing a Payment Item), so check every rule's actions.
+		$initially_hidden = ! empty( $this->logic_targets[ $id ]['show'] ) && empty( $this->logic_targets[ $id ]['hide'] );
 
 		$style = $initially_hidden ? ' style="display:none;"' : '';
+		$attr  = $has_rule ? ' data-fc-rule="' . esc_attr( wp_json_encode( $rule ) ) . '"' : '';
 
-		return ' data-fc-rule="' . esc_attr( wp_json_encode( $rule ) ) . '" data-fc-field-id="' . esc_attr( $field['id'] ) . '"' . $style;
+		return $attr . ' data-fc-field-id="' . esc_attr( $id ) . '"' . $style;
+	}
+
+	/** Which field ids are shown/hidden by any rule in the tree: [ id => [ 'show' => true ] ]. */
+	private function collect_logic_targets( array $fields ) {
+		foreach ( $fields as $field ) {
+			$rule = $field['logicRule'] ?? null;
+			if ( ! empty( $rule['enabled'] ) && ! empty( $rule['trigger']['children'] ) ) {
+				foreach ( $rule['actions'] ?? [] as $action ) {
+					$type = $action['type'] ?? '';
+					if ( ! empty( $action['target'] ) && ( 'show' === $type || 'hide' === $type ) ) {
+						$this->logic_targets[ $action['target'] ][ $type ] = true;
+					}
+				}
+			}
+			if ( ! empty( $field['children'] ) && is_array( $field['children'] ) && 'repeat_container' !== ( $field['type'] ?? '' ) ) {
+				$this->collect_logic_targets( $field['children'] );
+			}
+		}
 	}
 
 	/** Allowed markup for add-on-provided custom fields. */

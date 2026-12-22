@@ -95,6 +95,12 @@ function applyVisibility( wrappers, result ) {
 		var shouldShow = state ? !! state.visible : true;
 
 		wrap.style.display = shouldShow ? '' : 'none';
+		// Read by the price total and the payment scripts, which must ignore hidden fields.
+		if ( shouldShow ) {
+			wrap.removeAttribute( 'data-fc-hidden' );
+		} else {
+			wrap.setAttribute( 'data-fc-hidden', '1' );
+		}
 
 		var controls = wrap.querySelectorAll( 'input, textarea, select' );
 		Array.prototype.forEach.call( controls, function ( input ) {
@@ -114,7 +120,7 @@ function applyVisibility( wrappers, result ) {
  * differ only in WHERE they look and what context they evaluate against.
  */
 function collectRuleWrappers( root ) {
-	var wrappers = root.querySelectorAll( '[data-fc-rule]' );
+	var wrappers = root.querySelectorAll( '[data-fc-field-id]' );
 	var fields = [];
 	var rules = [];
 
@@ -130,7 +136,9 @@ function collectRuleWrappers( root ) {
 			return;
 		}
 		fields.push( { id: fieldId } );
-		rules.push( rule );
+		if ( rule ) {
+			rules.push( rule );
+		}
 	} );
 
 	return { wrappers: wrappers, fields: fields, rules: rules };
@@ -168,7 +176,7 @@ export function applyConditions( form, wrappers, fields, rules ) {
  * what the server will enforce, never a client-only approximation of it.
  */
 export function applyRowConditions( form, row, fields, rules ) {
-	var wrappers = row.querySelectorAll( '[data-fc-rule]' );
+	var wrappers = row.querySelectorAll( '[data-fc-field-id]' );
 	if ( 0 === wrappers.length ) {
 		return;
 	}
@@ -209,7 +217,8 @@ export function initConditions( form ) {
 	// context by this pass. .closest() correctly finds a repeater-row
 	// ancestor at any nesting depth (a repeater inside a Section/Tabs
 	// pane, etc.), not just a direct parent.
-	var allWrappers = form.querySelectorAll( '[data-fc-rule]' );
+	// Includes fields with no rule of their own that another field's rule shows or hides.
+	var allWrappers = form.querySelectorAll( '[data-fc-field-id]' );
 	var wrappers = Array.prototype.filter.call( allWrappers, function ( wrap ) {
 		return ! wrap.closest( '.chargeforms-repeater-row' );
 	} );
@@ -229,7 +238,9 @@ export function initConditions( form ) {
 				return;
 			}
 			fields.push( { id: fieldId } );
-			rules.push( rule );
+			if ( rule ) {
+				rules.push( rule );
+			}
 		} );
 
 		var run = function () { applyConditions( form, wrappers, fields, rules ); };

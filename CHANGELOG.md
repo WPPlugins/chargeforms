@@ -1,5 +1,11 @@
 # Changelog
 
+## Conditional payments (v0.270.16)
+
+- Fixed: conditional logic can now show or hide a Payment Item, including when the rule is set on another field.
+- Fixed: when conditional logic hides the payment, the form now submits without asking for a card, and hidden prices are not charged.
+- Added: conditional logic settings on Payment Item and Payment Summary fields.
+
 ## 0.270.12
 
 - Make every implemented feature bundled in the WordPress.org plugin free to

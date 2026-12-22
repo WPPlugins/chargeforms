@@ -1180,7 +1180,7 @@ class SubmissionHandler {
 	 */
 	private function verify_payment( array $form, array $values ) {
 		$payment_field = Commerce_Calculator::find_payment_method_field( $form['fields'] ?? [] );
-		if ( ! $payment_field ) {
+		if ( ! $payment_field || Commerce_Calculator::payment_skipped_by_logic( $form, $values ) ) {
 			return true;
 		}
 

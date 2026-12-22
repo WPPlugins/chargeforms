@@ -20,7 +20,7 @@ export const TEXT_VALUE_TYPES = [ ...TEXT_LIKE_TYPES, ...TEXTAREA_LIKE_TYPES ];
 export const NO_LABEL_TYPES = [ 'html', 'rich_text', 'section_break', 'page_break', 'hidden', 'payment_item', 'payment_summary', 'section', 'row', 'column', 'container', 'repeat_container', 'tabs', 'accordion' ];
 
 /** Field types that never show a "Conditional Logic" section — they have no meaningful runtime visibility toggle. */
-export const NO_CONDITIONAL_TYPES = [ 'hidden', 'page_break', 'html', 'rich_text', 'recaptcha', 'hcaptcha', 'turnstile', 'payment_item', 'payment_summary', 'section', 'row', 'column', 'container', 'repeat_container', 'tabs', 'accordion' ];
+export const NO_CONDITIONAL_TYPES = [ 'hidden', 'page_break', 'html', 'rich_text', 'recaptcha', 'hcaptcha', 'turnstile', 'section', 'row', 'column', 'container', 'repeat_container', 'tabs', 'accordion' ];
 
 /** Field types that never show a "Required" checkbox — some are always-required (terms/gdpr), some have none. */
 export const NO_REQUIRED_TYPES = [ 'section_break', 'hidden', 'page_break', 'html', 'rich_text', 'terms', 'gdpr', 'recaptcha', 'hcaptcha', 'turnstile', 'payment_item', 'payment_summary', 'payment_method', 'section', 'row', 'column', 'container', 'repeat_container', 'tabs', 'accordion' ];
