@@ -1081,7 +1081,8 @@ class Shortcode {
 
 		if ( 'subtotal' === $field['type'] ) {
 			printf(
-				'<div class="chargeforms-commerce-line chargeforms-commerce-computed"><span>%s</span><strong data-fc-display="subtotal">%s</strong></div>',
+				'<div class="chargeforms-commerce-line chargeforms-commerce-computed"%s><span>%s</span><strong data-fc-display="subtotal">%s</strong></div>',
+				wp_kses( $this->conditional_attrs( $field ), [] ),
 				esc_html( $field['label'] ?: __( 'Subtotal', 'chargeforms' ) ),
 				esc_html( $this->format_money( 0 ) )
 			);
@@ -1090,8 +1091,9 @@ class Shortcode {
 
 		if ( 'tax' === $field['type'] ) {
 			printf(
-				'<div class="chargeforms-commerce-line chargeforms-commerce-computed" data-fc-tax-rate="%s"><span>%s</span><strong data-fc-display="tax">%s</strong></div>',
+				'<div class="chargeforms-commerce-line chargeforms-commerce-computed" data-fc-tax-rate="%s"%s><span>%s</span><strong data-fc-display="tax">%s</strong></div>',
 				esc_attr( (float) ( $field['rate'] ?? 0 ) ),
+				wp_kses( $this->conditional_attrs( $field ), [] ),
 				esc_html( $field['label'] ?: __( 'Tax', 'chargeforms' ) ),
 				esc_html( $this->format_money( 0 ) )
 			);
@@ -1100,9 +1102,10 @@ class Shortcode {
 
 		if ( 'discount' === $field['type'] ) {
 			printf(
-				'<div class="chargeforms-commerce-line chargeforms-commerce-computed" data-fc-discount data-fc-discount-type="%s" data-fc-discount-value="%s"><span>%s</span><strong data-fc-display="discount">-%s</strong></div>',
+				'<div class="chargeforms-commerce-line chargeforms-commerce-computed" data-fc-discount data-fc-discount-type="%s" data-fc-discount-value="%s"%s><span>%s</span><strong data-fc-display="discount">-%s</strong></div>',
 				esc_attr( $field['discountType'] ?? 'fixed' ),
 				esc_attr( (float) ( $field['discountValue'] ?? 0 ) ),
+				wp_kses( $this->conditional_attrs( $field ), [] ),
 				esc_html( $field['label'] ?: __( 'Discount', 'chargeforms' ) ),
 				esc_html( $this->format_money( 0 ) )
 			);
@@ -1111,7 +1114,8 @@ class Shortcode {
 
 		if ( 'total' === $field['type'] ) {
 			printf(
-				'<div class="chargeforms-commerce-line chargeforms-commerce-total"><span>%s</span><strong data-fc-display="total">%s</strong></div>',
+				'<div class="chargeforms-commerce-line chargeforms-commerce-total"%s><span>%s</span><strong data-fc-display="total">%s</strong></div>',
+				wp_kses( $this->conditional_attrs( $field ), [] ),
 				esc_html( $field['label'] ?: __( 'Total', 'chargeforms' ) ),
 				esc_html( $this->format_money( 0 ) )
 			);
@@ -1119,7 +1123,7 @@ class Shortcode {
 		}
 
 		if ( 'formula' === $field['type'] ) {
-			printf( '<div class="chargeforms-commerce-line chargeforms-formula-field"><span>%s</span><strong data-fc-formula data-fc-formula-expression="%s" data-fc-formula-id="%s">0</strong></div><input type="hidden" name="%s" value="0">', esc_html( $field['label'] ?? __( 'Calculated value', 'chargeforms' ) ), esc_attr( $field['expression'] ?? '' ), esc_attr( $field['id'] ), 'chargeforms_data[' . esc_attr( $field['id'] ) . ']' );
+			printf( '<div class="chargeforms-commerce-line chargeforms-formula-field"%s><span>%s</span><strong data-fc-formula data-fc-formula-expression="%s" data-fc-formula-id="%s">0</strong></div><input type="hidden" name="%s" value="0">', wp_kses( $this->conditional_attrs( $field ), [] ), esc_html( $field['label'] ?? __( 'Calculated value', 'chargeforms' ) ), esc_attr( $field['expression'] ?? '' ), esc_attr( $field['id'] ), 'chargeforms_data[' . esc_attr( $field['id'] ) . ']' );
 			return;
 		}
 

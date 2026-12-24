@@ -4,7 +4,7 @@ Tags: contact form, form builder, stripe, multi-step form, conditional logic
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.270.16
+Stable tag: 0.270.17
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -186,6 +186,10 @@ This plugin optionally connects to a number of third-party services, every one o
 14. Dashboard overview of submissions, conversion rate and recent activity
 
 == Changelog ==
+
+= 0.270.17 =
+* Fixed: conditional logic now shows and hides Discount, Tax, Subtotal, Total and Formula fields on the form. Before, a hidden discount still appeared on the page but was not applied to the charge.
+* Fixed: the total shown on the form now includes Payment Items, Custom Amounts, tax and discounts together, matching the amount charged.
 
 = 0.270.16 =
 * Fixed: conditional logic can now show or hide a Payment Item, including when the rule is set on another field.

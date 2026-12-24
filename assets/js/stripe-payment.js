@@ -54,6 +54,11 @@
 	}
 
 	function updateSummary( form ) {
+		// With tax, discount or other commerce fields the main form script owns this
+		// line; the sum below would leave them out.
+		if ( form.querySelector( '[data-fc-commerce-amount], [data-fc-commerce-qty], [data-fc-commerce-shipping], [data-fc-tax-rate], [data-fc-discount], [data-fc-math], [data-fc-display]' ) ) {
+			return;
+		}
 		var summary = form.querySelector( '[data-fc-payment-total] span' );
 		if ( summary ) {
 			summary.textContent = '$' + computeTotal( form ).toFixed( 2 );

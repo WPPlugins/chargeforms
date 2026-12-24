@@ -446,6 +446,15 @@ import { initSaveResume } from './save-resume.js';
 			subtotal += parseFloat( el.getAttribute( 'data-fc-commerce-amount' ) ) || 0;
 		} );
 
+		// Payment Items and Custom Amounts are part of the charged total too
+		// (Commerce_Calculator::calculate_commerce_summary()).
+		Array.prototype.forEach.call( form.querySelectorAll( '[data-fc-payment-amount]' ), function ( el ) { if ( el.closest( '[data-fc-hidden]' ) ) { return; }
+			subtotal += parseFloat( el.getAttribute( 'data-fc-payment-amount' ) ) || 0;
+		} );
+		Array.prototype.forEach.call( form.querySelectorAll( '[data-fc-custom-amount]' ), function ( el ) { if ( el.closest( '[data-fc-hidden]' ) ) { return; }
+			subtotal += Math.max( parseFloat( el.min ) || 0, parseFloat( el.value ) || 0 );
+		} );
+
 		Array.prototype.forEach.call( form.querySelectorAll( '[data-fc-commerce-qty]' ), function ( el ) { if ( el.closest( '[data-fc-hidden]' ) ) { return; }
 			var qty = parseFloat( el.value ) || 0;
 			var unit = parseFloat( el.getAttribute( 'data-fc-unit-price' ) ) || 0;
@@ -466,7 +475,7 @@ import { initSaveResume } from './save-resume.js';
 			discountTotal += 'percent' === el.getAttribute( 'data-fc-discount-type' ) ? subtotal * ( val / 100 ) : val;
 		} );
 
-		var total = subtotal + shipping + taxTotal - discountTotal;
+		var total = Math.max( 0, subtotal + shipping + taxTotal - discountTotal );
 
 		Array.prototype.forEach.call( form.querySelectorAll( '[data-fc-display="subtotal"]' ), function ( el ) { el.textContent = formatMoney( subtotal ); } );
 		Array.prototype.forEach.call( form.querySelectorAll( '[data-fc-display="tax"]' ), function ( el ) { el.textContent = formatMoney( taxTotal ); } );
@@ -517,7 +526,7 @@ import { initSaveResume } from './save-resume.js';
 	}
 
 	function initCommerce( form ) {
-		var hasCommerceField = form.querySelector( '[data-fc-commerce-amount], [data-fc-commerce-qty], [data-fc-commerce-shipping], [data-fc-tax-rate], [data-fc-discount], [data-fc-math]' );
+		var hasCommerceField = form.querySelector( '[data-fc-commerce-amount], [data-fc-commerce-qty], [data-fc-commerce-shipping], [data-fc-tax-rate], [data-fc-discount], [data-fc-math], [data-fc-display]' );
 		if ( ! hasCommerceField ) {
 			return;
 		}

@@ -3,7 +3,7 @@
  * Plugin Name:       ChargeForms
  * Plugin URI:         https://chargeforms.com
  * Description:        A fast, free drag-and-drop form builder for WordPress — conditional logic, entry management, and payments, built in.
- * Version:            0.270.16
+ * Version:            0.270.17
  * Requires at least:  6.2
  * Requires PHP:       7.4
  * Author:             ChargeForms
